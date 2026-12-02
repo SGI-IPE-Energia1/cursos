@@ -235,7 +235,7 @@ function parsePreg(t){
     return {t:ls[0].replace(/^\d+\s*[.)-]\s*/,""),o,c}});
 }
 function vCursos(){
-  return `<div class="row"><button class="btn" data-a="cursoNuevo">＋ Nuevo curso</button></div>`+(S.cursos.length?`<div class="card tw"><table><tr><th>Curso</th><th>Preguntas</th><th>Aprueba con</th><th>Asignado a</th><th>Límite</th><th>Estado</th><th></th></tr>${S.cursos.map(c=>`<tr><td><b>${esc(c.titulo)}</b>${c.desc?"<br><small class='mut'>"+esc(c.desc)+"</small>":""}</td><td>${c.preg.length}</td><td>${c.aprob}%</td><td>${(c.asignados||[]).length?c.asignados.length+" empleado(s)":"Todos"}</td><td>${fdate(c.limite)}</td><td>${c.activo===false?'<span class="tag">Inactivo</span>':'<span class="tag ok">Activo</span>'}</td><td><button class="btn sm sec" data-a="cursoEd" data-id="${esc(c.id)}">Editar</button> <button class="btn sm danger" data-a="cursoDel" data-id="${esc(c.id)}">Borrar</button></td></tr>`).join("")}</table></div>`:empty("Todavía no hay cursos. Creá el primero con «Nuevo curso»."));
+  return `<div class="row"><button class="btn" data-a="cursoNuevo">＋ Nuevo curso</button><button class="btn sec" data-a="cursoEjemplo">Cargar curso de ejemplo (EPP)</button></div>`+(S.cursos.length?`<div class="card tw"><table><tr><th>Curso</th><th>Preguntas</th><th>Aprueba con</th><th>Asignado a</th><th>Límite</th><th>Estado</th><th></th></tr>${S.cursos.map(c=>`<tr><td><b>${esc(c.titulo)}</b>${c.desc?"<br><small class='mut'>"+esc(c.desc)+"</small>":""}</td><td>${c.preg.length}</td><td>${c.aprob}%</td><td>${(c.asignados||[]).length?c.asignados.length+" empleado(s)":"Todos"}</td><td>${fdate(c.limite)}</td><td>${c.activo===false?'<span class="tag">Inactivo</span>':'<span class="tag ok">Activo</span>'}</td><td><button class="btn sm sec" data-a="cursoEd" data-id="${esc(c.id)}">Editar</button> <button class="btn sm danger" data-a="cursoDel" data-id="${esc(c.id)}">Borrar</button></td></tr>`).join("")}</table></div>`:empty("Todavía no hay cursos. Creá el primero con «Nuevo curso»."));
 }
 async function cursoForm(id){
   let c=id?await withAnswers(S.cursos.find(x=>x.id===id)):{id:uid(),titulo:"",desc:"",contenido:"",video:"",links:[],aprob:70,limite:"",asignados:[],activo:true,preg:[]};
@@ -354,6 +354,17 @@ const A={
   logout,close:()=>$("#dlg").close(),nav(id){view=id;ctx={};render();window.scrollTo(0,0)},goPend(){view="pend";render()},
   avisar:id=>avisar(id),copiar(){navigator.clipboard.writeText(ctx.msg).then(()=>alert("Mensaje copiado. Pegalo en WhatsApp o donde quieras."))},
   cursoNuevo:()=>cursoForm(),cursoEd:id=>cursoForm(id),
+  async cursoEjemplo(){
+    const id=uid(),Q=[["¿Cuándo es obligatorio el arnés de seguridad?",["Siempre, en cualquier tarea","En trabajos a más de 2 metros de altura","Solo si lo pide el cliente"],1],
+      ["¿Qué hacés si tu casco está agrietado?",["Lo uso igual hasta terminar la tarea","Lo arreglo con cinta","No lo uso, aviso al supervisor y pido el reemplazo"],2],
+      ["¿Cuándo se revisa el arnés?",["Antes de cada uso","Una vez por año","Solo cuando se rompe"],0],
+      ["¿Para qué sirve el EPP?",["Reemplaza las medidas de seguridad del trabajo","Complementa las medidas de seguridad, como última barrera frente al riesgo","Es solo un requisito de la empresa"],1],
+      ["¿Cuándo se usan los anteojos de seguridad?",["Solo al soldar","Siempre que haya proyección de partículas, polvo o chispas","Nunca, molestan para trabajar"],1]];
+    const preg=[];for(let i=0;i<Q.length;i++)preg.push({t:Q[i][0],o:Q[i][1],h:await qh(id,i,Q[i][2])});
+    await put("cursos",{id,titulo:"Uso de EPP (curso de ejemplo)",desc:"Qué EPP usar, cuándo y cómo cuidarlo.",aprob:70,limite:"",asignados:[],activo:true,video:"",links:[],preg,
+      contenido:"El EPP es la última barrera entre vos y el riesgo. No reemplaza las medidas de seguridad del trabajo: las complementa.\n\n1. Casco: obligatorio en toda la obra o zona con riesgo de caída de objetos. Se reemplaza si recibió un golpe fuerte o está agrietado.\n2. Anteojos de seguridad: siempre que haya proyección de partículas, polvo o chispas.\n3. Guantes: según la tarea. No se usan guantes con máquinas rotativas.\n4. Calzado de seguridad: con puntera reforzada, de uso obligatorio en todo el sector operativo.\n5. Arnés y línea de vida: obligatorios en trabajos a más de 2 metros de altura. Se revisan antes de cada uso.\n\nAntes de empezar: revisá que tu EPP esté completo y en buen estado. Si algo está dañado, no lo uses: avisá a tu supervisor y pedí el reemplazo."});
+    render();
+  },
   async cursoDel(id){const c=S.cursos.find(x=>x.id===id);if(!confirm("¿Borrar «"+c.titulo+"» y todos sus resultados? No se puede deshacer."))return;await del("cursos",id);for(const r of S.resultados.filter(r=>r.cursoId===id))await del("resultados",r.id);render()},
   empNuevo,empEd,empDel,cert,
   csv(){const sel=ctx.cursoSel||"",rows=[["Curso","Empleado","DNI","Estado","Mejor puntaje %","Intentos","Fecha","Código certificado"]];
