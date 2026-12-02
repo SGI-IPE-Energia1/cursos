@@ -36,7 +36,10 @@ dialog{border:0;border-radius:12px;padding:20px;width:min(680px,95vw);max-height
 .cert-ov{position:fixed;inset:0;background:#000a;z-index:50;overflow:auto;padding:20px;display:flex;flex-direction:column;align-items:center;gap:14px}
 .cert{background:#fff;color:#1b2733;width:960px;max-width:100%;padding:44px 56px;border:10px double #1f5fbf;text-align:center;font-family:Georgia,serif}
 .cert .t{letter-spacing:4px;color:#1f5fbf;font-weight:700;font-size:15px;margin-bottom:22px}.cert h1{font-size:38px;margin:6px 0}.cert h2{font-size:26px;color:#1f5fbf;margin:8px 0 14px}.cert p{margin:6px 0;font-size:16px}
-.cert small{display:block;margin-top:26px;color:#667085;font-family:system-ui,sans-serif}
+.cert .logo{display:block;width:min(240px,75%);aspect-ratio:240/170;height:auto;object-fit:cover;object-position:center 50%;margin:-14px auto 4px}
+.cert .firma{width:260px;margin:14px auto 0;text-align:center}.cert .firma img{display:block;height:64px;margin:0 auto -8px;object-fit:contain}
+.cert .firma .linea{border-top:1px solid #1b2733;margin-bottom:4px}
+.cert small{display:block;margin-top:18px;color:#667085;font-family:system-ui,sans-serif}
 @media(max-width:700px){
   body{font-size:16px}input,select,textarea{font-size:16px}
   nav{top:0;position:static;flex-wrap:nowrap;overflow-x:auto}nav button{white-space:nowrap}
@@ -44,7 +47,7 @@ dialog{border:0;border-radius:12px;padding:20px;width:min(680px,95vw);max-height
   button.btn{padding:12px 16px}button.btn.sm{padding:8px 12px}.q label.o{padding:8px 0}.q label.o input{width:22px;height:22px}
   dialog{width:100vw;max-width:100vw;max-height:100vh;border-radius:0;height:100vh}
 }
-@media print{body:has(.cert-ov)>*:not(.cert-ov){display:none!important}.cert-ov{position:static;background:none;padding:0}.cert-bar{display:none}.cert{width:100%}@page{size:A4 landscape;margin:12mm}}
+@media print{body:has(.cert-ov)>*:not(.cert-ov){display:none!important}.cert-ov{position:static;background:none;padding:0}.cert-bar{display:none}.cert{width:100%;padding:24px 56px}.cert .logo{width:190px}.cert .firma{margin-top:6px}.cert small{margin-top:10px}@page{size:A4 landscape;margin:12mm}}
 </style>
 </head>
 <body>
@@ -345,7 +348,9 @@ function cert(rid){
   const r=S.resultados.find(x=>x.id===rid&&x.ok);if(!r)return;
   const f=new Date(r.fecha).toLocaleDateString("es-AR",{day:"numeric",month:"long",year:"numeric"}),c=S.cursos.find(x=>x.id===r.cursoId);
   const ov=document.createElement("div");ov.className="cert-ov";
-  ov.innerHTML=`<div class="cert-bar"><button class="btn" data-p>🖨 Imprimir / guardar PDF</button> <button class="btn sec" data-c>Cerrar</button></div><div class="cert"><div class="t">CERTIFICADO DE APROBACIÓN</div><p>Se certifica que</p><h1>${esc(r.name)}</h1><p>DNI ${esc(r.dni||"—")}</p><p>ha aprobado el curso</p><h2>${esc(r.cursoTitulo)}</h2><p>con un puntaje de <b>${r.puntaje}%</b> en la evaluación${c?" (mínimo requerido: "+c.aprob+"%)":""}.</p><p style="margin-top:26px">${esc(f)}</p><small>Código de verificación: ${esc(r.codigo)}</small></div>`;
+  ov.innerHTML=`<div class="cert-bar"><button class="btn" data-p>🖨 Imprimir / guardar PDF</button> <button class="btn sec" data-c>Cerrar</button></div><div class="cert"><img class="logo" src="logo-ipe.jpg" alt="IPE ENERGIA"><div class="t">CERTIFICADO DE APROBACIÓN</div><p>Se certifica que</p><h1>${esc(r.name)}</h1><p>DNI ${esc(r.dni||"—")}</p><p>ha aprobado el curso</p><h2>${esc(r.cursoTitulo)}</h2><p>con un puntaje de <b>${r.puntaje}%</b> en la evaluación${c?" (mínimo requerido: "+c.aprob+"%)":""}.</p><p style="margin-top:18px">${esc(f)}</p>
+  <div class="firma"><img src="firma-tacco.png" alt="" onerror="this.style.visibility='hidden'"><div class="linea"></div><b>Jorge Tacco</b></div>
+  <small>Elaborado por Sistema de Gestión Integrado IPE ENERGIA · Código de verificación: ${esc(r.codigo)}</small></div>`;
   document.body.appendChild(ov);ov.querySelector("[data-p]").onclick=()=>window.print();ov.querySelector("[data-c]").onclick=()=>ov.remove();
 }
 
