@@ -39,6 +39,7 @@ dialog{border:0;border-radius:12px;padding:20px;width:min(680px,95vw);max-height
 .cert .logo{display:block;width:min(240px,75%);aspect-ratio:240/170;height:auto;object-fit:cover;object-position:center 50%;margin:-14px auto 4px}
 .cert .firma{width:260px;margin:14px auto 0;text-align:center}.cert .firma img{display:block;height:110px;margin:0 auto -6px;object-fit:contain}
 .cert .firma .linea{border-top:1px solid #1b2733;margin-bottom:4px}
+.cert .firma .cargo{display:block;font-size:15px}
 .cert small{display:block;margin-top:18px;color:#667085;font-family:system-ui,sans-serif}
 @media(max-width:700px){
   body{font-size:16px}input,select,textarea{font-size:16px}
@@ -349,7 +350,7 @@ function cert(rid){
   const f=new Date(r.fecha).toLocaleDateString("es-AR",{day:"numeric",month:"long",year:"numeric"}),c=S.cursos.find(x=>x.id===r.cursoId);
   const ov=document.createElement("div");ov.className="cert-ov";
   ov.innerHTML=`<div class="cert-bar"><button class="btn" data-p>🖨 Imprimir / guardar PDF</button> <button class="btn sec" data-c>Cerrar</button></div><div class="cert"><img class="logo" src="logo-ipe.jpg" alt="IPE ENERGIA"><div class="t">CERTIFICADO DE APROBACIÓN</div><p>Se certifica que</p><h1>${esc(r.name)}</h1><p>DNI ${esc(r.dni||"—")}</p><p>ha aprobado el curso</p><h2>${esc(r.cursoTitulo)}</h2><p>con un puntaje de <b>${r.puntaje}%</b> en la evaluación${c?" (mínimo requerido: "+c.aprob+"%)":""}.</p><p style="margin-top:18px">${esc(f)}</p>
-  <div class="firma"><img src="firma-tacco.png" alt="Firma de Jorge Tacco" onload="this.parentNode.querySelector('b').style.display='none'" onerror="this.style.visibility='hidden'"><div class="linea"></div><b>Jorge Tacco</b></div>
+  <div class="firma"><img src="firma-tacco.png" alt="Firma de Jorge Tacco" onload="this.parentNode.querySelector('b').style.display='none'" onerror="this.style.visibility='hidden'"><div class="linea"></div><b>Jorge Tacco</b><span class="cargo">Gerente de CSSMA</span></div>
   <small>Elaborado por Sistema de Gestión Integrado IPE ENERGIA · Código de verificación: ${esc(r.codigo)}</small></div>`;
   document.body.appendChild(ov);ov.querySelector("[data-p]").onclick=()=>window.print();ov.querySelector("[data-c]").onclick=()=>ov.remove();
 }
