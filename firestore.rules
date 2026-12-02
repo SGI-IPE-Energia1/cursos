@@ -1,0 +1,22 @@
+rules_version = "2";
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function uname() { return request.auth.token.email.split("@")[0]; }
+    function ok() { return request.auth != null && exists(/databases/$(db)/documents/users/$(uname())); }
+    function admin() { return ok() && get(/databases/$(db)/documents/users/$(uname())).data.role == "admin"; }
+
+    // Cada empleado lee solo su propio perfil (los DNI son las contraseñas); el administrador lee todo.
+    match /users/{u} {
+      allow read: if ok() && (admin() || uname() == u);
+      allow create: if request.auth != null && uname() == u && u == "admin" && request.resource.data.role == "admin"; // primer ingreso del administrador
+      allow write: if admin();
+    }
+    match /cursos/{c} { allow read: if ok(); allow write: if admin(); }
+    // El empleado solo crea y lee sus propios resultados.
+    match /resultados/{r} {
+      allow read: if ok() && (admin() || resource.data.user == uname());
+      allow create: if ok() && request.resource.data.user == uname();
+      allow update, delete: if admin();
+    }
+  }
+}

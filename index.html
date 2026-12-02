@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capacitación · Cursos online</title>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#1c2430;--mut:#667085;--line:#e2e6ec;--pri:#1f5fbf;--ok:#1a8a4a;--warn:#c77700;--crit:#c62828}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14233b;color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0;flex:1}header .who{font-size:13px;opacity:.9}
+nav{display:flex;gap:4px;flex-wrap:wrap;background:#fff;border-bottom:1px solid var(--line);padding:6px 12px;position:sticky;top:48px;z-index:4}
+nav button{border:0;background:none;padding:8px 12px;border-radius:6px;cursor:pointer;font:inherit;color:var(--mut)}
+nav button.on{background:#e7effb;color:var(--pri);font-weight:600}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.card h2,.card h3{margin:0 0 10px;font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.grow{flex:1}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}.kpi b{display:block;font-size:26px}.kpi span{color:var(--mut);font-size:13px}
+button.btn,a.btn{background:var(--pri);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font:inherit;font-weight:600;text-decoration:none;display:inline-block}
+button.btn.sec{background:#e7ebf1;color:var(--ink)}button.btn.big{padding:12px 20px;font-size:16px}button.btn.sm{padding:4px 9px;font-size:13px}button.btn.danger{background:var(--crit)}
+input,select,textarea{font:inherit;width:100%;padding:8px 10px;border:1px solid #cfd6df;border-radius:8px;background:#fff;color:var(--ink)}
+label{display:block;margin:10px 0 4px;font-weight:600;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-size:12px;text-transform:uppercase}
+.tw{overflow:auto}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#e7ebf1}
+.tag.ok{background:#1a8a4a22;color:var(--ok)}.tag.warn{background:#c7770026;color:var(--warn)}.tag.crit{background:#c6282822;color:var(--crit)}.tag.inf{background:#1f5fbf22;color:var(--pri)}
+.mut{color:var(--mut)}.login{max-width:380px;margin:60px auto}
+.bar{height:10px;background:#e7ebf1;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.alert{padding:9px 12px;border-left:4px solid var(--warn);background:#fff8ec;border-radius:6px;margin-bottom:8px}.alert.crit{border-color:var(--crit);background:#fdecec}.alert.inf{border-color:var(--pri);background:#eef4fd}
+dialog{border:0;border-radius:12px;padding:20px;width:min(680px,95vw);max-height:92vh}dialog::backdrop{background:#0008}
+.q{margin:16px 0}.q label.o{display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0}.q label.o input{width:auto}
+.video{position:relative;padding-bottom:56.25%;height:0;margin:10px 0}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px}
+.cert-ov{position:fixed;inset:0;background:#000a;z-index:50;overflow:auto;padding:20px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.cert{background:#fff;color:#1b2733;width:960px;max-width:100%;padding:44px 56px;border:10px double #1f5fbf;text-align:center;font-family:Georgia,serif}
+.cert .t{letter-spacing:4px;color:#1f5fbf;font-weight:700;font-size:15px;margin-bottom:22px}.cert h1{font-size:38px;margin:6px 0}.cert h2{font-size:26px;color:#1f5fbf;margin:8px 0 14px}.cert p{margin:6px 0;font-size:16px}
+.cert small{display:block;margin-top:26px;color:#667085;font-family:system-ui,sans-serif}
+@media(max-width:700px){
+  body{font-size:16px}input,select,textarea{font-size:16px}
+  nav{top:0;position:static;flex-wrap:nowrap;overflow-x:auto}nav button{white-space:nowrap}
+  header{position:static}main{padding:10px}.cert{padding:24px 16px}.cert h1{font-size:28px}.cert h2{font-size:21px}
+  button.btn{padding:12px 16px}button.btn.sm{padding:8px 12px}.q label.o{padding:8px 0}.q label.o input{width:22px;height:22px}
+  dialog{width:100vw;max-width:100vw;max-height:100vh;border-radius:0;height:100vh}
+}
+@media print{body:has(.cert-ov)>*:not(.cert-ov){display:none!important}.cert-ov{position:static;background:none;padding:0}.cert-bar{display:none}.cert{width:100%}@page{size:A4 landscape;margin:12mm}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="dlg"></dialog>
+<script>
+"use strict";
+const KEY="capacitacion_cursos_v1", NOMAIL="@cursos.app";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fdate=d=>d?String(d).slice(0,10).split("-").reverse().join("/"):"—";
+const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
+/* usuario = "nombre apellido" → clave interna juan.perez (sin tildes ni espacios) */
+const uname=s=>norm(s).replace(/[^a-z0-9 .]/g,"").replace(/\s+/g,".").replace(/^\.+|\.+$/g,"");
+const dniOf=s=>{s=String(s||"");return /^[\d.\s-]+$/.test(s)?s.replace(/\D/g,""):s};
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const qh=(cid,i,idx)=>sha(cid+":"+i+":"+idx); // la respuesta correcta se guarda como hash, no en texto
+
+/* ============ Datos ============ */
+let S={users:[],cursos:[],resultados:[]}, me=null, view="", ctx={};
+const cloud=()=>!!window.FB;
+const COLK={users:"user",cursos:"id",resultados:"id"};
+function saveLocal(){localStorage.setItem(KEY,JSON.stringify(S))}
+async function seed(){
+  const cid="demo"+uid(), preg=[["¿Qué elemento de protección es obligatorio en trabajos en altura?",["Guantes de cuero","Arnés de seguridad","Ninguno",],1],["¿Cuándo se revisa el arnés?",["Antes de cada uso","Una vez por año"],0]];
+  const pq=[];for(let i=0;i<preg.length;i++)pq.push({t:preg[i][0],o:preg[i][1],h:await qh(cid,i,preg[i][2])});
+  S={users:[{user:"admin",name:"Administrador",role:"admin",activo:true,dni:"",email:"",pw:await sha("admin123")},
+    {user:"juan.perez",name:"Juan Pérez",role:"empleado",activo:true,dni:"30111222",email:"",pw:await sha("30111222")}],
+    cursos:[{id:cid,titulo:"Trabajo en altura (demo)",desc:"Curso de ejemplo.",contenido:"Todo trabajo a más de 2 metros requiere arnés, línea de vida y casco.\nRevisá el equipo antes de cada uso.",video:"",links:[],aprob:70,limite:"",asignados:[],activo:true,preg:pq}],resultados:[]};
+  saveLocal();
+}
+async function load(){
+  if(cloud())return;
+  try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+  if(!S||!S.users)await seed();
+}
+const fail=e=>alert("No se pudo guardar en la nube: "+(e&&e.message||e));
+async function put(col,o){
+  if(cloud()){const {F,db}=FB;try{await F.setDoc(F.doc(db,col,String(o[COLK[col]])),JSON.parse(JSON.stringify(o)))}catch(e){fail(e);throw e}return}
+  const a=S[col],i=a.findIndex(x=>x[COLK[col]]===o[COLK[col]]);i<0?a.push(o):a[i]=o;saveLocal();
+}
+async function del(col,k){
+  if(cloud()){const {F,db}=FB;try{await F.deleteDoc(F.doc(db,col,k))}catch(e){fail(e);throw e}return}
+  S[col]=S[col].filter(x=>x[COLK[col]]!==k);saveLocal();
+}
+/* Nube: escuchas según el rol (el empleado solo lee lo suyo) */
+let unsubs=[];
+const stop=()=>{unsubs.forEach(u=>u());unsubs=[]};
+function listen(){
+  const {F,db}=FB, ps=[];
+  const sub=(q,col,single)=>ps.push(new Promise(res=>unsubs.push(F.onSnapshot(q,snap=>{
+    if(single){S.users=snap.exists()?[snap.data()]:[]}else{const a=[];snap.forEach(d=>a.push(d.data()));S[col]=a}
+    res();if(ready&&!$("#dlg").open&&!ctx.busy)render();
+  },err=>{console.error(col,err);res()}))));
+  if(me.role==="admin"){sub(F.collection(db,"users"),"users");sub(F.collection(db,"resultados"),"resultados")}
+  else{sub(F.doc(db,"users",me.user),"users",true);sub(F.query(F.collection(db,"resultados"),F.where("user","==",me.user)),"resultados")}
+  sub(F.collection(db,"cursos"),"cursos");
+  return Promise.all(ps);
+}
+let ready=false;
+
+/* ============ Cálculos ============ */
+const emps=()=>S.users.filter(u=>u.role==="empleado"&&u.activo!==false);
+const assigned=(c,u)=>c.activo!==false&&(!(c.asignados||[]).length||c.asignados.includes(u.user));
+const resOf=(c,u)=>S.resultados.filter(r=>r.cursoId===c.id&&r.user===u.user).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+function st(c,u){const rs=resOf(c,u),ok=rs.find(r=>r.ok);
+  return {e:ok?"ok":rs.length?"no":"pend",best:rs.length?Math.max(...rs.map(r=>r.puntaje)):null,n:rs.length,r:ok||rs[rs.length-1]||null,ok}}
+const stTag=s=>s.e==="ok"?'<span class="tag ok">Aprobado</span>':s.e==="no"?'<span class="tag crit">No aprobó</span>':'<span class="tag warn">Sin realizar</span>';
+const vencido=c=>c.limite&&c.limite<today();
+function matrix(){ // [{c, filas:[{u,s}]}] solo cursos activos
+  return S.cursos.filter(c=>c.activo!==false).map(c=>({c,filas:emps().filter(u=>assigned(c,u)).map(u=>({u,s:st(c,u)}))}));
+}
+const pctf=(a,b)=>b?Math.round(a/b*100):0;
+
+/* ============ Sesión ============ */
+const NAV={admin:[["panel","Panel"],["pend","Pendientes y avisos"],["stats","Estadísticas"],["cursos","Cursos"],["emps","Empleados"],["adm","Copia de seguridad"]],empleado:[["mis","Mis cursos"]]};
+async function boot(){
+  await load();
+  if(cloud()){
+    FB.AU.onAuthStateChanged(FB.auth,async fu=>{
+      if(!fu){stop();ready=false;me=null;loginView();return}
+      $("#app").innerHTML='<div class="login card"><p class="mut">Cargando…</p></div>';
+      const {F,db}=FB,un=fu.email.split("@")[0];
+      try{
+        let d=await F.getDoc(F.doc(db,"users",un));
+        if(!d.exists()&&un==="admin"){const p={user:"admin",name:"Administrador",role:"admin",activo:true,dni:"",email:""};await F.setDoc(F.doc(db,"users","admin"),p);d=await F.getDoc(F.doc(db,"users","admin"))}
+        if(!d.exists()||d.data().activo===false){await FB.AU.signOut(FB.auth);loginView("Tu usuario no tiene acceso. Pedile al administrador que te dé de alta.");return}
+        me=d.data();
+      }catch(e){await FB.AU.signOut(FB.auth);loginView("No se pudo leer tu perfil: "+e.code);return}
+      await listen();ready=true;view=NAV[me.role][0][0];render();
+    });
+    return;
+  }
+  const u=sessionStorage.getItem("sess");me=u?S.users.find(x=>x.user===u&&x.activo!==false):null;
+  if(me){view=NAV[me.role][0][0];render()}else loginView();
+}
+function loginView(msg){
+  const c=cloud();
+  $("#app").innerHTML=`<div class="login card"><h2>🎓 Capacitación · Cursos online</h2>
+  <p class="mut">Ingresá con tu <b>nombre y apellido</b> y tu <b>DNI</b> como contraseña.</p>
+  <form id="lf"><label>Usuario (nombre y apellido)</label><input name="u" autocomplete="username" required>
+  <label>Contraseña (DNI)</label><input name="p" type="password" autocomplete="current-password" required>
+  <p id="le" style="color:var(--crit);min-height:20px">${esc(msg||"")}</p><button class="btn big" style="width:100%">Ingresar</button></form>
+  ${c?'<p class="mut" style="font-size:12px;margin-top:14px">Datos compartidos en la nube. Administrador: usuario <b>admin</b>.</p>':'<p class="mut" style="font-size:12px;margin-top:14px">Modo local de prueba (los datos quedan solo en este navegador). Administrador: <b>admin</b> / <b>admin123</b>. Empleado de ejemplo: <b>Juan Pérez</b> / <b>30111222</b>.</p>'}</div>`;
+  $("#lf").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),un=uname(f.get("u")),pw=dniOf(f.get("p")),le=$("#le");
+    if(c){try{await FB.AU.signInWithEmailAndPassword(FB.auth,un+NOMAIL,pw)}catch(err){le.textContent=["auth/invalid-credential","auth/wrong-password","auth/user-not-found","auth/invalid-email"].includes(err.code)?"Usuario o contraseña incorrectos":"Error: "+err.code}return}
+    const h=await sha(pw),u=S.users.find(x=>x.user===un&&x.pw===h&&x.activo!==false);
+    if(!u){le.textContent="Usuario o contraseña incorrectos";return}
+    me=u;sessionStorage.setItem("sess",u.user);view=NAV[me.role][0][0];render()};
+}
+function logout(){if(cloud()){FB.AU.signOut(FB.auth);return}sessionStorage.removeItem("sess");me=null;loginView()}
+
+/* ============ Estructura ============ */
+function render(){
+  if(!me)return;
+  if(!NAV[me.role].some(n=>n[0]===view))view=NAV[me.role][0][0];
+  const V={panel:vPanel,pend:vPend,stats:vStats,cursos:vCursos,emps:vEmps,adm:vAdm,mis:vMis}[view];
+  $("#app").innerHTML=`<header><h1>🎓 Capacitación · Cursos online</h1><span class="who">${esc(me.name)} · ${me.role==="admin"?"Administrador":"Empleado"}</span><button class="btn sec sm" data-a="logout">Salir</button></header>
+  <nav>${NAV[me.role].map(([k,l])=>`<button class="${k===view?"on":""}" data-a="nav" data-id="${k}">${l}</button>`).join("")}</nav><main>${V()}</main>`;
+}
+function dlg(title,html,onSubmit,ok){
+  const d=$("#dlg");d.innerHTML=`<form><h2 style="margin-top:0">${title}</h2>${html}<div class="row" style="margin:16px 0 0;justify-content:flex-end"><button type="button" class="btn sec" data-a="close">${onSubmit?"Cancelar":"Cerrar"}</button>${onSubmit?`<button class="btn">${ok||"Guardar"}</button>`:""}</div></form>`;
+  d.querySelector("form").onsubmit=async e=>{e.preventDefault();if(!onSubmit)return;ctx.busy=true;try{const r=await onSubmit(new FormData(e.target),e.target);if(r!==false)d.close()}finally{ctx.busy=false}render()};
+  d.showModal();
+}
+const kpi=(v,l)=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
+const empty=t=>`<div class="card mut" style="text-align:center">${t}</div>`;
+function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+text],{type:type||"text/csv;charset=utf-8"}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+const csv=rows=>rows.map(r=>r.map(x=>'"'+String(x==null?"":x).replace(/"/g,'""')+'"').join(";")).join("\r\n");
+
+/* ============ Admin: panel y pendientes ============ */
+function vPanel(){
+  const M=matrix(),all=M.flatMap(m=>m.filas),ap=all.filter(f=>f.s.e==="ok").length,pend=all.length-ap;
+  const last=localStorage.getItem("seen_"+me.user)||"",nuevos=S.resultados.filter(r=>r.fecha>last).sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  const al=[];
+  M.forEach(({c,filas})=>{const p=filas.filter(f=>f.s.e!=="ok");if(!p.length)return;
+    al.push(`<div class="alert ${vencido(c)?"crit":""}"><b>${esc(c.titulo)}</b>: ${p.length} de ${filas.length} empleados sin aprobar${vencido(c)?" — <b>plazo vencido el "+fdate(c.limite)+"</b>":c.limite?" (plazo "+fdate(c.limite)+")":""}. <a href="#" data-a="goPend">Ver y avisar</a></div>`)});
+  if(nuevos.length)al.unshift(`<div class="alert inf"><b>${nuevos.length} resultado(s) nuevo(s)</b> desde tu último ingreso: ${nuevos.slice(0,6).map(r=>esc(r.name)+" "+(r.ok?"aprobó":"no aprobó")+" «"+esc(r.cursoTitulo)+"» ("+r.puntaje+"%)").join("; ")}${nuevos.length>6?"…":""}.</div>`);
+  localStorage.setItem("seen_"+me.user,new Date().toISOString());
+  const rec=S.resultados.slice().sort((a,b)=>b.fecha.localeCompare(a.fecha)).slice(0,10);
+  return `<div class="kpis">${kpi(M.length,"Cursos activos")}${kpi(emps().length,"Empleados")}${kpi(pctf(ap,all.length)+"%","Aprobación ("+ap+" de "+all.length+")")}${kpi(pend,"Pendientes de aprobar")}</div>
+  <div class="card"><h2>Avisos</h2>${al.join("")||'<p class="mut">Todo al día: nadie tiene cursos pendientes. ✔</p>'}</div>
+  <div class="card"><h2>Últimos resultados</h2>${rec.length?`<div class="tw"><table><tr><th>Fecha</th><th>Empleado</th><th>Curso</th><th>Puntaje</th><th></th></tr>${rec.map(r=>`<tr><td>${fdate(r.fecha)}</td><td>${esc(r.name)}</td><td>${esc(r.cursoTitulo)}</td><td>${r.puntaje}%</td><td>${r.ok?'<span class="tag ok">Aprobado</span>':'<span class="tag crit">No aprobó</span>'}</td></tr>`).join("")}</table></div>`:'<p class="mut">Todavía nadie rindió una evaluación.</p>'}</div>`;
+}
+function msgPend(u,cursos){return `Hola ${u.name}, tenés cursos pendientes de realizar en la plataforma de capacitación:\n`+cursos.map(c=>"• "+c.titulo+(c.limite?" (hasta el "+fdate(c.limite)+")":"")).join("\n")+"\n\nIngresá con tu nombre y apellido y tu DNI como contraseña, hacé el curso y rendí la evaluación."}
+function vPend(){
+  const M=matrix(),bl=M.map(({c,filas})=>{const p=filas.filter(f=>f.s.e!=="ok");if(!p.length)return "";
+    return `<div class="card"><div class="row"><h3 class="grow" style="margin:0">${esc(c.titulo)} ${vencido(c)?'<span class="tag crit">Plazo vencido '+fdate(c.limite)+"</span>":c.limite?'<span class="tag inf">Hasta '+fdate(c.limite)+"</span>":""} <span class="mut">· ${p.length} de ${filas.length} sin aprobar</span></h3><button class="btn sm" data-a="avisar" data-id="${esc(c.id)}">✉ Avisar a estos</button></div>
+    <div class="tw"><table><tr><th>Empleado</th><th>Situación</th><th>Intentos</th><th>Email</th></tr>${p.map(f=>`<tr><td>${esc(f.u.name)}</td><td>${stTag(f.s)}${f.s.e==="no"?" mejor "+f.s.best+"%":""}</td><td>${f.s.n}</td><td>${f.u.email?esc(f.u.email):'<span class="mut">sin email</span>'}</td></tr>`).join("")}</table></div></div>`}).join("");
+  return `<div class="row"><button class="btn" data-a="avisar">✉ Avisar a todos los pendientes</button><span class="mut">Se arma el mensaje y lo enviás por tu correo o WhatsApp.</span></div>`+(bl||empty("Todos los empleados aprobaron sus cursos. ✔"));
+}
+function avisar(cid){
+  const per=new Map();matrix().filter(m=>!cid||m.c.id===cid).forEach(({c,filas})=>filas.filter(f=>f.s.e!=="ok").forEach(f=>{if(!per.has(f.u.user))per.set(f.u.user,{u:f.u,cs:[]});per.get(f.u.user).cs.push(c)}));
+  if(!per.size)return alert("No hay pendientes.");
+  const L=[...per.values()],con=L.filter(x=>x.u.email),txt=L.length===1?msgPend(L[0].u,L[0].cs):"Hola, tenés cursos pendientes de realizar en la plataforma de capacitación:\n"+[...new Set(L.flatMap(x=>x.cs.map(c=>"• "+c.titulo+(c.limite?" (hasta el "+fdate(c.limite)+")":""))))].join("\n")+"\n\nIngresá con tu nombre y apellido y tu DNI como contraseña, hacé el curso y rendí la evaluación.";
+  ctx.msg=txt;
+  const mail="mailto:?bcc="+encodeURIComponent(con.map(x=>x.u.email).join(","))+"&subject="+encodeURIComponent("Cursos pendientes de capacitación")+"&body="+encodeURIComponent(txt);
+  dlg("Avisar a "+L.length+" empleado(s)",`<p class="mut">Pendientes: ${L.map(x=>esc(x.u.name)).join(", ")}</p><label>Mensaje</label><textarea rows="9" readonly>${esc(txt)}</textarea>
+  <div class="row" style="margin-top:12px">${con.length?`<a class="btn" href="${mail}">✉ Abrir en mi correo (${con.length} con email)</a>`:'<span class="mut">Ningún pendiente tiene email cargado.</span>'}<button type="button" class="btn sec" data-a="copiar">Copiar mensaje (WhatsApp)</button></div>`);
+}
+
+/* ============ Admin: estadísticas ============ */
+function vStats(){
+  const M=matrix();if(!M.length)return empty("Todavía no hay cursos activos.");
+  const sel=ctx.cursoSel||"",L=sel?M.filter(m=>m.c.id===sel):M,all=L.flatMap(m=>m.filas),ap=all.filter(f=>f.s.e==="ok").length,con=all.filter(f=>f.s.best!=null),prom=con.length?Math.round(con.reduce((a,f)=>a+f.s.best,0)/con.length):0;
+  const porEmp=emps().map(u=>{const fs=L.flatMap(m=>m.filas.filter(f=>f.u.user===u.user));return fs.length?{u,tot:fs.length,ap:fs.filter(f=>f.s.e==="ok").length,prom:fs.filter(f=>f.s.best!=null).length?Math.round(fs.filter(f=>f.s.best!=null).reduce((a,f)=>a+f.s.best,0)/fs.filter(f=>f.s.best!=null).length):null}:null}).filter(Boolean);
+  return `<div class="row"><select id="csel" style="max-width:340px" data-change="csel"><option value="">Todos los cursos</option>${M.map(m=>`<option value="${esc(m.c.id)}" ${m.c.id===sel?"selected":""}>${esc(m.c.titulo)}</option>`).join("")}</select><span class="grow"></span><button class="btn sec" data-a="csv">Exportar CSV</button></div>
+  <div class="kpis">${kpi(L.length,"Cursos")}${kpi(pctf(ap,all.length)+"%","Aprobados ("+ap+" de "+all.length+")")}${kpi(all.length-ap,"Pendientes")}${kpi(con.length?prom+"%":"—","Puntaje promedio")}</div>
+  ${L.map(({c,filas})=>`<div class="card"><h3>${esc(c.titulo)} <span class="mut">· aprueba con ${c.aprob}%</span></h3><div class="bar" style="margin-bottom:10px"><i style="width:${pctf(filas.filter(f=>f.s.e==="ok").length,filas.length)}%"></i></div>
+   ${filas.length?`<div class="tw"><table><tr><th>Empleado</th><th>Estado</th><th>Puntaje</th><th>Intentos</th><th>Fecha</th><th></th></tr>${filas.map(f=>`<tr><td>${esc(f.u.name)}</td><td>${stTag(f.s)}</td><td>${f.s.best==null?"—":"<b>"+f.s.best+"%</b>"}</td><td>${f.s.n||"—"}</td><td>${f.s.r?fdate(f.s.r.fecha):"—"}</td><td>${f.s.ok?`<button class="btn sm sec" data-a="cert" data-id="${esc(f.s.ok.id)}">Certificado</button>`:""}</td></tr>`).join("")}</table></div>`:'<p class="mut">Sin empleados asignados.</p>'}</div>`).join("")}
+  <div class="card"><h3>Por empleado</h3><div class="tw"><table><tr><th>Empleado</th><th>Cursos aprobados</th><th>Puntaje promedio</th></tr>${porEmp.map(p=>`<tr><td>${esc(p.u.name)}</td><td>${p.ap} de ${p.tot}</td><td>${p.prom==null?"—":p.prom+"%"}</td></tr>`).join("")}</table></div></div>`;
+}
+
+/* ============ Admin: cursos ============ */
+const ptxt=c=>(c.preg||[]).map((p,i)=>p.t+"\n"+p.o.map((o,j)=>(p._c===j?"*":"")+String.fromCharCode(97+j)+") "+o).join("\n")).join("\n\n");
+async function withAnswers(c){ // recupera cuál es la correcta comparando hashes
+  const preg=[];for(let i=0;i<(c.preg||[]).length;i++){const p=c.preg[i];let cc=-1;for(let j=0;j<p.o.length;j++)if(await qh(c.id,i,j)===p.h)cc=j;preg.push({...p,_c:cc})}
+  return {...c,preg};
+}
+function parsePreg(t){
+  const bl=String(t||"").replace(/\r/g,"").split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean);if(!bl.length)throw new Error("Cargá al menos una pregunta.");
+  return bl.map((b,i)=>{const ls=b.split("\n").map(l=>l.trim()).filter(Boolean);let c=-1,m=0;
+    const o=ls.slice(1).map((l,j)=>{if(l[0]==="*"){m++;c=j;l=l.slice(1).trim()}return l.replace(/^([a-zA-Z]|\d{1,2})[).]\s+/,"").trim()});
+    if(o.length<2||o.some(x=>!x))throw new Error("Pregunta "+(i+1)+": necesita al menos 2 opciones (una por línea).");
+    if(m!==1)throw new Error("Pregunta "+(i+1)+": marcá la opción correcta con un * al inicio (una sola).");
+    return {t:ls[0].replace(/^\d+\s*[.)-]\s*/,""),o,c}});
+}
+function vCursos(){
+  return `<div class="row"><button class="btn" data-a="cursoNuevo">＋ Nuevo curso</button></div>`+(S.cursos.length?`<div class="card tw"><table><tr><th>Curso</th><th>Preguntas</th><th>Aprueba con</th><th>Asignado a</th><th>Límite</th><th>Estado</th><th></th></tr>${S.cursos.map(c=>`<tr><td><b>${esc(c.titulo)}</b>${c.desc?"<br><small class='mut'>"+esc(c.desc)+"</small>":""}</td><td>${c.preg.length}</td><td>${c.aprob}%</td><td>${(c.asignados||[]).length?c.asignados.length+" empleado(s)":"Todos"}</td><td>${fdate(c.limite)}</td><td>${c.activo===false?'<span class="tag">Inactivo</span>':'<span class="tag ok">Activo</span>'}</td><td><button class="btn sm sec" data-a="cursoEd" data-id="${esc(c.id)}">Editar</button> <button class="btn sm danger" data-a="cursoDel" data-id="${esc(c.id)}">Borrar</button></td></tr>`).join("")}</table></div>`:empty("Todavía no hay cursos. Creá el primero con «Nuevo curso»."));
+}
+async function cursoForm(id){
+  let c=id?await withAnswers(S.cursos.find(x=>x.id===id)):{id:uid(),titulo:"",desc:"",contenido:"",video:"",links:[],aprob:70,limite:"",asignados:[],activo:true,preg:[]};
+  const es=S.users.filter(u=>u.role==="empleado"&&u.activo!==false);
+  dlg(id?"Editar curso":"Nuevo curso",`<label>Título *</label><input name="titulo" value="${esc(c.titulo)}" required>
+  <label>Descripción breve</label><input name="desc" value="${esc(c.desc)}">
+  <label>Material del curso (texto que lee el empleado)</label><textarea name="contenido" rows="7">${esc(c.contenido)}</textarea>
+  <label>Enlace a video (YouTube u otro, opcional)</label><input name="video" value="${esc(c.video)}" placeholder="https://…">
+  <label>Otros enlaces (PDF, presentación en Drive…): uno por línea, «Título | https://…»</label><textarea name="links" rows="3">${esc((c.links||[]).map(l=>l.t+" | "+l.url).join("\n"))}</textarea>
+  <div class="row"><div class="grow"><label>Puntaje mínimo para aprobar (%)</label><input name="aprob" type="number" min="1" max="100" value="${c.aprob}" required></div><div class="grow"><label>Fecha límite (opcional)</label><input name="limite" type="date" value="${esc(c.limite)}"></div><div class="grow"><label>Estado</label><select name="activo"><option value="1" ${c.activo!==false?"selected":""}>Activo</option><option value="0" ${c.activo===false?"selected":""}>Inactivo (oculto)</option></select></div></div>
+  <label>Empleados asignados (si no marcás ninguno, se asigna a TODOS)</label><div style="max-height:130px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px">${es.map(u=>`<label style="font-weight:400;margin:2px 0"><input type="checkbox" name="as" value="${esc(u.user)}" style="width:auto" ${(c.asignados||[]).includes(u.user)?"checked":""}> ${esc(u.name)}</label>`).join("")||'<span class="mut">Todavía no hay empleados.</span>'}</div>
+  <label>Evaluación: escribí cada pregunta y sus opciones (una por línea). Marcá la correcta con * al inicio. Separá las preguntas con una línea en blanco.</label>
+  <textarea name="preg" rows="12" required placeholder="¿Qué EPP es obligatorio en altura?\na) Guantes\n*b) Arnés y casco\nc) Ninguno\n\n¿Cada cuánto se revisa el arnés?\n*a) Antes de cada uso\nb) Una vez al año">${esc(ptxt(c))}</textarea>`,
+  async(f)=>{
+    let ps;try{ps=parsePreg(f.get("preg"))}catch(e){alert(e.message);return false}
+    const video=f.get("video").trim();if(video&&!/^https?:\/\//i.test(video)){alert("El enlace del video debe empezar con http:// o https://");return false}
+    const links=[];for(const l of f.get("links").split("\n").map(x=>x.trim()).filter(Boolean)){const p=l.split("|").map(x=>x.trim()),url=p.length>1?p[p.length-1]:p[0];if(!/^https?:\/\//i.test(url)){alert("Enlace inválido: "+l);return false}links.push({t:p.length>1?p[0]:url,url})}
+    const preg=[];for(let i=0;i<ps.length;i++)preg.push({t:ps[i].t,o:ps[i].o,h:await qh(c.id,i,ps[i].c)});
+    await put("cursos",{id:c.id,titulo:f.get("titulo").trim(),desc:f.get("desc").trim(),contenido:f.get("contenido"),video,links,aprob:Math.min(100,Math.max(1,+f.get("aprob")||70)),limite:f.get("limite"),asignados:f.getAll("as"),activo:f.get("activo")==="1",preg});
+  });
+}
+
+/* ============ Admin: empleados ============ */
+function vEmps(){
+  const es=S.users.filter(u=>u.role==="empleado").sort((a,b)=>a.name.localeCompare(b.name));
+  return `<div class="row"><button class="btn" data-a="empNuevo">＋ Cargar empleados</button><span class="mut">Ingresan con su <b>nombre y apellido</b> y su <b>DNI</b> como contraseña.</span></div>`+(es.length?`<div class="card tw"><table><tr><th>Nombre</th><th>Usuario</th><th>DNI</th><th>Email</th><th>Estado</th><th></th></tr>${es.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.name)}</td><td>${esc(u.dni)}</td><td>${u.email?esc(u.email):'<span class="mut">sin email</span>'}</td><td>${u.activo===false?'<span class="tag crit">Desactivado</span>':'<span class="tag ok">Activo</span>'}</td><td><button class="btn sm sec" data-a="empEd" data-id="${esc(u.user)}">Editar</button> <button class="btn sm danger" data-a="empDel" data-id="${esc(u.user)}">Borrar</button></td></tr>`).join("")}</table></div>`:empty("Todavía no hay empleados. Cargalos con «Cargar empleados»."));
+}
+async function crearAuth(un,pw){ // crea la cuenta en Firebase sin cerrar la sesión del administrador
+  const {A,AU,cfg}=FB;let sec;try{sec=A.getApp("sec")}catch(_){sec=A.initializeApp(cfg,"sec")}
+  const a2=AU.getAuth(sec);try{await AU.createUserWithEmailAndPassword(a2,un+NOMAIL,pw);await AU.signOut(a2);return "ok"}catch(e){return e.code==="auth/email-already-in-use"?"existe":Promise.reject(e)}
+}
+function empNuevo(){
+  dlg("Cargar empleados",`<label>Un empleado por línea: Nombre Apellido ; DNI ; email (opcional). Se puede pegar desde Excel.</label><textarea name="t" rows="10" required placeholder="Juan Pérez; 30123456; juan@empresa.com\nMaría Gómez; 28456789"></textarea>`,async f=>{
+    const ok=[],err=[];const lines=f.get("t").split("\n").map(l=>l.trim()).filter(Boolean);
+    for(const [i,l] of lines.entries()){
+      const p=l.split(/[;\t,]/).map(x=>x.trim()),name=(p[0]||"").replace(/\s+/g," "),dni=String(p[1]||"").replace(/[.\s-]/g,""),email=p[2]||"",un=uname(name),tag="Línea "+(i+1)+" ("+(name||"?")+")";
+      if(name.length<3||!un)err.push(tag+": falta el nombre");
+      else if(!/^\d{6,9}$/.test(dni))err.push(tag+": el DNI debe tener solo números (6 a 9 dígitos)");
+      else if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))err.push(tag+": email inválido");
+      else if(S.users.some(u=>u.user===un))err.push(tag+": ya existe (agregá un segundo nombre o inicial para diferenciarlo)");
+      else{try{
+        const o={user:un,name,dni,email,role:"empleado",activo:true};
+        if(cloud()){const r=await crearAuth(un,dni);if(r==="existe")err.push(tag+": la cuenta ya existía; su contraseña sigue siendo la que tenía")}else o.pw=await sha(dni);
+        await put("users",o);S.users.some(u=>u.user===un)||S.users.push(o);ok.push(name)}catch(e){err.push(tag+": "+(e.code||e.message))}}
+    }
+    alert("Empleados cargados: "+ok.length+(err.length?"\n\nRevisar:\n"+err.join("\n"):""));
+  });
+}
+function empEd(un){
+  const u=S.users.find(x=>x.user===un);
+  dlg("Editar empleado",`<label>Nombre y apellido</label><input name="name" value="${esc(u.name)}" required>
+  <label>DNI ${cloud()?'<span class="mut">(no se puede cambiar: es su contraseña. Para corregirlo, borralo y cargalo de nuevo)</span>':""}</label><input name="dni" value="${esc(u.dni)}" ${cloud()?"readonly":"required"}>
+  <label>Email (para avisos)</label><input name="email" type="email" value="${esc(u.email)}"><label>Estado</label><select name="activo"><option value="1" ${u.activo!==false?"selected":""}>Activo</option><option value="0" ${u.activo===false?"selected":""}>Desactivado (sin acceso)</option></select>
+  <p class="mut">El usuario para ingresar no cambia.</p>`,async f=>{
+    const dni=cloud()?u.dni:f.get("dni").replace(/\D/g,"");if(!/^\d{6,9}$/.test(dni)){alert("El DNI debe tener entre 6 y 9 números.");return false}
+    const o={...u,name:f.get("name").trim(),dni,email:f.get("email").trim(),activo:f.get("activo")==="1"};if(!cloud()&&dni!==u.dni)o.pw=await sha(dni);
+    await put("users",o);
+  });
+}
+async function empDel(un){const u=S.users.find(x=>x.user===un);
+  if(!confirm("¿Borrar a "+u.name+"? Sus resultados dejarán de contarse. Para solo quitarle el acceso, desactivalo con «Editar».")||!confirm("Última confirmación: borrar a "+u.name+"."))return;
+  await del("users",un);S.resultados.filter(r=>r.user===un).forEach(r=>del("resultados",r.id));render();}
+
+/* ============ Admin: copia de seguridad ============ */
+function vAdm(){
+  return `<div class="card"><h3>Copia de seguridad</h3><p class="mut">Descarga todos los datos (empleados, cursos y resultados) en un archivo. Guardalo en un lugar seguro: contiene los DNI.</p><button class="btn" data-a="exp">⬇ Descargar copia (JSON)</button>
+  ${cloud()?"":'<hr><p class="mut">Modo local: restaurar o borrar los datos de este navegador.</p><input type="file" id="imp" accept=".json" style="max-width:300px"> <button class="btn danger sm" data-a="reset">Borrar todo</button>'}</div>`;
+}
+
+/* ============ Empleado ============ */
+function myCursos(){return S.cursos.filter(c=>assigned(c,me))}
+function vMis(){
+  if(ctx.v==="curso")return vCurso();if(ctx.v==="eval")return vEval();if(ctx.v==="res")return vRes();
+  const cs=myCursos();if(!cs.length)return empty("Todavía no tenés cursos asignados.");
+  return `<p class="mut">Hacé tus cursos, rendí la evaluación y descargá tu certificado.</p>`+cs.map(c=>{const s=st(c,me);
+    return `<div class="card"><h3>${esc(c.titulo)}</h3>${c.desc?`<p class="mut">${esc(c.desc)}</p>`:""}<p>${s.e==="ok"?'<span class="tag ok">Aprobado · '+s.ok.puntaje+"%</span>":s.e==="no"?'<span class="tag crit">No aprobado ('+s.best+"%) · podés reintentar</span>":'<span class="tag warn">Pendiente</span>'}
+    ${c.limite?(s.e!=="ok"&&vencido(c)?'<span class="tag crit">Plazo vencido '+fdate(c.limite)+"</span>":'<span class="tag inf">Hasta '+fdate(c.limite)+"</span>"):""}</p>
+    ${s.e==="ok"?`<button class="btn" data-a="cert" data-id="${esc(s.ok.id)}">🎓 Certificado</button>`:`<button class="btn" data-a="abrir" data-id="${esc(c.id)}">${s.e==="no"?"Reintentar":"Realizar curso"}</button>`}</div>`}).join("");
+}
+function vCurso(){
+  const c=ctx.c,y=/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/.exec(c.video||"");
+  return `<div class="row"><button class="btn sec" data-a="volver">← Mis cursos</button></div><div class="card"><h2>${esc(c.titulo)}</h2>${c.desc?`<p class="mut">${esc(c.desc)}</p>`:""}
+  ${y?`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${y[1]}" allowfullscreen loading="lazy"></iframe></div>`:""}${c.video?`<p><a href="${esc(c.video)}" target="_blank" rel="noopener">▶ Abrir video</a></p>`:""}
+  ${c.contenido?`<div style="white-space:pre-wrap;margin:12px 0">${esc(c.contenido)}</div>`:""}${(c.links||[]).length?"<p><b>Material:</b><br>"+c.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">📎 ${esc(l.t)}</a>`).join("<br>")+"</p>":""}</div>
+  <div class="card"><p>Cuando termines de estudiar el material, rendí la evaluación (${c.preg.length} preguntas; se aprueba con ${c.aprob}%).</p><button class="btn big" data-a="evaluar">Comenzar evaluación →</button></div>`;
+}
+function vEval(){
+  const c=ctx.c;return `<div class="row"><button class="btn sec" data-a="abrir" data-id="${esc(c.id)}">← Volver al material</button></div><div class="card"><h2>Evaluación: ${esc(c.titulo)}</h2><p class="mut">Respondé todas las preguntas. Se aprueba con ${c.aprob}%.</p>
+  ${c.preg.map((p,i)=>`<div class="q"><b>${i+1}. ${esc(p.t)}</b>${p.o.map((o,j)=>`<label class="o"><input type="radio" name="q${i}" value="${j}"> ${esc(o)}</label>`).join("")}</div>`).join("")}<button class="btn big" data-a="enviar">Enviar respuestas</button></div>`;
+}
+function vRes(){
+  const r=ctx.r;return `<div class="card" style="text-align:center"><h2>${r.ok?"🎉 ¡Aprobaste!":"No alcanzaste el puntaje mínimo"}</h2><div style="font-size:44px;font-weight:700;color:var(--${r.ok?"ok":"crit"})">${r.puntaje}%</div>
+  <p>${r.correctas} de ${r.total} respuestas correctas · mínimo para aprobar: ${ctx.c.aprob}%</p>${r.ok?`<button class="btn big" data-a="cert" data-id="${esc(r.id)}">🎓 Ver / imprimir certificado</button>`:`<button class="btn big" data-a="abrir" data-id="${esc(ctx.c.id)}">Repasar el material y reintentar</button>`} <button class="btn sec" data-a="volver">Mis cursos</button></div>`;
+}
+async function enviar(){
+  const c=ctx.c,resp=c.preg.map((p,i)=>{const e=document.querySelector(`input[name="q${i}"]:checked`);return e?+e.value:null});
+  const f=resp.indexOf(null);if(f>=0)return alert("Falta responder la pregunta "+(f+1)+".");
+  if(st(c,me).e==="ok")return alert("Ya aprobaste este curso.");
+  let cor=0;for(let i=0;i<c.preg.length;i++)if(await qh(c.id,i,resp[i])===c.preg[i].h)cor++;
+  const pt=Math.round(cor/c.preg.length*100),ok=pt>=c.aprob;
+  const r={id:uid(),user:me.user,name:me.name,dni:me.dni||"",cursoId:c.id,cursoTitulo:c.titulo,puntaje:pt,correctas:cor,total:c.preg.length,ok,fecha:new Date().toISOString(),codigo:ok?"CERT-"+uid().slice(-6).toUpperCase()+Math.random().toString(16).slice(2,4).toUpperCase():""};
+  try{await put("resultados",r)}catch(e){return}
+  if(!S.resultados.some(x=>x.id===r.id))S.resultados.push(r);
+  ctx.r=r;ctx.v="res";render();window.scrollTo(0,0);
+}
+function cert(rid){
+  const r=S.resultados.find(x=>x.id===rid&&x.ok);if(!r)return;
+  const f=new Date(r.fecha).toLocaleDateString("es-AR",{day:"numeric",month:"long",year:"numeric"}),c=S.cursos.find(x=>x.id===r.cursoId);
+  const ov=document.createElement("div");ov.className="cert-ov";
+  ov.innerHTML=`<div class="cert-bar"><button class="btn" data-p>🖨 Imprimir / guardar PDF</button> <button class="btn sec" data-c>Cerrar</button></div><div class="cert"><div class="t">CERTIFICADO DE APROBACIÓN</div><p>Se certifica que</p><h1>${esc(r.name)}</h1><p>DNI ${esc(r.dni||"—")}</p><p>ha aprobado el curso</p><h2>${esc(r.cursoTitulo)}</h2><p>con un puntaje de <b>${r.puntaje}%</b> en la evaluación${c?" (mínimo requerido: "+c.aprob+"%)":""}.</p><p style="margin-top:26px">${esc(f)}</p><small>Código de verificación: ${esc(r.codigo)}</small></div>`;
+  document.body.appendChild(ov);ov.querySelector("[data-p]").onclick=()=>window.print();ov.querySelector("[data-c]").onclick=()=>ov.remove();
+}
+
+/* ============ Acciones ============ */
+const A={
+  logout,close:()=>$("#dlg").close(),nav(id){view=id;ctx={};render();window.scrollTo(0,0)},goPend(){view="pend";render()},
+  avisar:id=>avisar(id),copiar(){navigator.clipboard.writeText(ctx.msg).then(()=>alert("Mensaje copiado. Pegalo en WhatsApp o donde quieras."))},
+  cursoNuevo:()=>cursoForm(),cursoEd:id=>cursoForm(id),
+  async cursoDel(id){const c=S.cursos.find(x=>x.id===id);if(!confirm("¿Borrar «"+c.titulo+"» y todos sus resultados? No se puede deshacer."))return;await del("cursos",id);for(const r of S.resultados.filter(r=>r.cursoId===id))await del("resultados",r.id);render()},
+  empNuevo,empEd,empDel,cert,
+  csv(){const sel=ctx.cursoSel||"",rows=[["Curso","Empleado","DNI","Estado","Mejor puntaje %","Intentos","Fecha","Código certificado"]];
+    matrix().filter(m=>!sel||m.c.id===sel).forEach(({c,filas})=>filas.forEach(f=>rows.push([c.titulo,f.u.name,f.u.dni,f.s.e==="ok"?"Aprobado":f.s.e==="no"?"No aprobó":"Sin realizar",f.s.best==null?"":f.s.best,f.s.n,f.s.r?f.s.r.fecha.slice(0,10):"",f.s.ok?f.s.ok.codigo:""])));
+    download("cursos_resultados_"+today()+".csv",csv(rows))},
+  exp(){download("capacitacion_backup_"+today()+".json",JSON.stringify(S,null,1),"application/json")},
+  reset(){if(confirm("Se borrarán TODOS los datos de este navegador. ¿Seguro?")&&confirm("Última confirmación: borrar todo.")){localStorage.removeItem(KEY);sessionStorage.clear();location.reload()}},
+  abrir(id){ctx.c=S.cursos.find(x=>x.id===id);ctx.v="curso";render();window.scrollTo(0,0)},volver(){ctx={};render()},
+  evaluar(){ctx.v="eval";render();window.scrollTo(0,0)},enviar
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;e.preventDefault();const f=A[b.dataset.a];if(f)f(b.dataset.id,b)});
+document.addEventListener("change",e=>{
+  if(e.target.dataset.change==="csel"){ctx.cursoSel=e.target.value;render()}
+  if(e.target.id==="imp"&&e.target.files[0]){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.users||!d.cursos)throw 0;if(!confirm("Esto reemplaza todos los datos actuales. ¿Continuar?"))return;S=d;saveLocal();alert("Datos importados. Volvé a ingresar.");logout()}catch(x){alert("Archivo inválido")}};r.readAsText(e.target.files[0])}
+});
+$("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("#dlg").close()});
+window.startApp=boot;
+</script>
+<script type="module">
+let FB=null,cfg=null;
+try{cfg=(await import("./firebase-config.js")).default}catch(e){}
+try{
+  if(cfg&&cfg.apiKey){
+    const V="10.12.2",B="https://www.gstatic.com/firebasejs/"+V+"/";
+    const [A,AU,F]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")]);
+    const app=A.initializeApp(cfg);
+    FB={A,AU,F,cfg,auth:AU.getAuth(app),db:F.getFirestore(app)};
+  }
+}catch(e){console.error(e);alert("No se pudo conectar con la nube; se usa el modo local. "+e.message)}
+window.FB=FB;
+window.startApp();
+</script>
+</body>
+</html>
