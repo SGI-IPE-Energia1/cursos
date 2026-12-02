@@ -7,7 +7,7 @@ service cloud.firestore {
 
     // Cada empleado lee solo su propio perfil (los DNI son las contraseñas); el administrador lee todo.
     match /users/{u} {
-      allow read: if ok() && (admin() || uname() == u);
+      allow read: if request.auth != null && (uname() == u || admin());
       allow create: if request.auth != null && uname() == u && u == "admin" && request.resource.data.role == "admin"; // primer ingreso del administrador
       allow write: if admin();
     }
