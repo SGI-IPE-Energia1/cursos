@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual de usuario - Capacitación · Cursos online</title>
+<style>
+:root{--ink:#1c2430;--mut:#667085;--line:#e2e6ec;--pri:#1f5fbf;--bg:#f3f5f8}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:820px;margin:0 auto;padding:20px 16px 60px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.top img{width:110px;height:78px;object-fit:cover;object-position:center 50%}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:19px;margin:0 0 10px;color:var(--pri)}
+h3{font-size:16px;margin:14px 0 4px}
+.sub{color:var(--mut);margin:0 0 18px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px;break-inside:avoid}
+ol,ul{margin:6px 0 6px 20px;padding:0}li{margin:3px 0}
+.url{background:#e7effb;border-radius:8px;padding:10px 14px;font-weight:600;word-break:break-all}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:13px;font-weight:600;background:#eef1f5}
+.crit{background:#fbe3e3;color:#c62828}.warn{background:#fdf0d9;color:#c77700}.ok{background:#e1f4e8;color:#1a8a4a}
+.nota{background:#fff8ec;border-left:4px solid #c77700;border-radius:6px;padding:8px 12px;margin:10px 0}
+pre{background:#f3f5f8;border:1px solid var(--line);border-radius:8px;padding:10px 12px;white-space:pre-wrap;font:14px/1.45 ui-monospace,Consolas,monospace;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-size:12px;text-transform:uppercase}
+.btn{display:inline-block;background:var(--pri);color:#fff;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;border:0;cursor:pointer}
+@media print{body{background:#fff}.noprint{display:none}section{border-color:#ccc}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><img src="logo-ipe.jpg" alt="IPE ENERGIA"><div><h1>🎓 Capacitación · Cursos online</h1><p class="sub" style="margin:0">Manual de usuario para operarios y administración</p></div></div>
+<p class="noprint"><button class="btn" onclick="window.print()">Imprimir / guardar en PDF</button></p>
+
+<section>
+<h2>1. Cómo entrar</h2>
+<div class="url">https://sgi-ipe-energia1.github.io/cursos/</div>
+<ol>
+<li>Abrí el enlace desde el celular o la computadora (sirve Chrome, Edge o Safari).</li>
+<li><b>Usuario:</b> tu nombre y apellido, por ejemplo <b>Juan Pérez</b>. No importan las mayúsculas ni las tildes.</li>
+<li><b>Contraseña:</b> tu DNI, solo números o con puntos (<b>30123456</b> o <b>30.123.456</b>).</li>
+<li>Tocá <b>Ingresar</b>. Para salir, tocá <b>Salir</b> arriba a la derecha.</li>
+</ol>
+<p>Tip: en el celular, agregá la página a la pantalla de inicio desde el menú del navegador para abrirla como una app.</p>
+<p>El administrador entra con el usuario <b>admin</b> y su propia contraseña.</p>
+</section>
+
+<section>
+<h2>2. Para el operario: hacer un curso</h2>
+<ol>
+<li>Al ingresar ves <b>Mis cursos</b>, con los cursos que te asignaron. Cada uno indica si está <span class="tag warn">Pendiente</span>, <span class="tag crit">No aprobado</span> o <span class="tag ok">Aprobado</span>, y la fecha límite si tiene.</li>
+<li>Tocá <b>Realizar curso</b>. Leé el material, mirá el video y abrí los enlaces si los hay.</li>
+<li>Cuando termines de estudiar, tocá <b>Comenzar evaluación</b>.</li>
+<li>Elegí <b>una</b> respuesta en cada pregunta. Tenés que contestar todas.</li>
+<li>Tocá <b>Enviar respuestas</b>. Ves tu puntaje al instante.</li>
+</ol>
+<h3>Si aprobaste</h3>
+<ol>
+<li>Tocá <b>Ver / imprimir certificado</b>.</li>
+<li>Tocá <b>Imprimir / guardar PDF</b>. En el celular elegí <b>Guardar como PDF</b>; en la computadora podés imprimirlo o guardarlo.</li>
+<li>El certificado queda siempre disponible en <b>Mis cursos</b>, en el curso aprobado.</li>
+</ol>
+<h3>Si no aprobaste</h3>
+<p>Tocá <b>Repasar el material y reintentar</b>. Podés rendir de nuevo las veces que haga falta. Una vez aprobado el curso, no se vuelve a rendir.</p>
+<div class="nota">Si en <b>Mis cursos</b> no ves ningún curso, todavía no te asignaron uno. Avisale al administrador.</div>
+</section>
+
+<section>
+<h2>3. Para el administrador</h2>
+<p>Al entrar como <b>admin</b> ves estas secciones:</p>
+<table>
+<tr><th>Sección</th><th>Para qué sirve</th></tr>
+<tr><td><b>Panel</b></td><td>Resumen: cursos activos, empleados, porcentaje de aprobación, avisos de pendientes o plazos vencidos y los resultados nuevos desde tu último ingreso.</td></tr>
+<tr><td><b>Pendientes y avisos</b></td><td>Quién no hizo o no aprobó cada curso, y envío de recordatorios.</td></tr>
+<tr><td><b>Estadísticas</b></td><td>Resultados por curso y por empleado, certificados y exportación a CSV.</td></tr>
+<tr><td><b>Cursos</b></td><td>Crear, editar y borrar cursos y sus evaluaciones.</td></tr>
+<tr><td><b>Empleados</b></td><td>Cargar, editar, desactivar o borrar empleados.</td></tr>
+<tr><td><b>Copia de seguridad</b></td><td>Descarga todos los datos en un archivo.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>4. Cargar empleados</h2>
+<ol>
+<li>Entrá a <b>Empleados → Cargar empleados</b>.</li>
+<li>Escribí o pegá una línea por persona, con este formato (se puede copiar desde Excel):</li>
+</ol>
+<pre>Juan Pérez; 30123456; juan@empresa.com
+María Gómez; 28456789</pre>
+<ul>
+<li>El <b>email</b> es opcional, pero sirve para enviar los recordatorios.</li>
+<li>El DNI va <b>solo con números</b> (6 a 9 dígitos); los puntos se aceptan y se ignoran.</li>
+<li>El usuario es el nombre y apellido; la contraseña inicial es el DNI.</li>
+<li>Si dos personas se llaman igual, el sistema avisa: agregá un segundo nombre o una inicial a una de ellas (por ejemplo <b>Juan Carlos Pérez</b>).</li>
+</ul>
+<p>Al guardar, la app indica cuántos se cargaron y, si hubo problemas, en qué líneas.</p>
+<h3>Editar, desactivar o borrar</h3>
+<ul>
+<li><b>Editar:</b> permite cambiar el nombre mostrado, el email y el estado. El usuario para ingresar y el DNI no se pueden cambiar.</li>
+<li><b>Desactivar:</b> la persona deja de poder entrar y no cuenta como pendiente, pero se conservan sus resultados.</li>
+<li><b>Borrar:</b> quita a la persona y sus resultados. No se puede deshacer.</li>
+</ul>
+<div class="nota"><b>DNI mal cargado:</b> como el DNI es la contraseña, no se puede corregir desde la app. Borrá al empleado, eliminá también su usuario en la consola de Firebase (<b>Authentication → Usuarios</b>, buscando <b>nombre.apellido@cursos.app</b>) y volvé a cargarlo con el DNI correcto.</div>
+</section>
+
+<section>
+<h2>5. Crear un curso</h2>
+<ol>
+<li>Entrá a <b>Cursos → Nuevo curso</b>. Para probar rápido, existe el botón <b>Cargar curso de ejemplo (EPP)</b>.</li>
+<li>Completá:
+<ul>
+<li><b>Título</b> y <b>descripción breve</b>.</li>
+<li><b>Material del curso:</b> el texto que lee el empleado.</li>
+<li><b>Enlace a video</b> (YouTube se ve dentro de la página) y <b>otros enlaces</b>, uno por línea, con el formato <b>Título | https://…</b> (por ejemplo un PDF en Drive).</li>
+<li><b>Puntaje mínimo para aprobar</b> (%) y <b>fecha límite</b> (opcional).</li>
+<li><b>Empleados asignados:</b> si no marcás a nadie, el curso va a <b>todos</b>.</li>
+<li><b>Estado:</b> «Inactivo» lo oculta sin borrarlo.</li>
+</ul></li>
+<li>Escribí la <b>evaluación</b> y tocá <b>Guardar</b>.</li>
+</ol>
+<h3>Cómo escribir la evaluación</h3>
+<p>Una pregunta por bloque. La primera línea es la pregunta, las siguientes son las opciones (una por línea) y la <b>correcta lleva un * al principio</b>. Dejá una línea en blanco entre preguntas.</p>
+<pre>¿Cuándo es obligatorio el arnés de seguridad?
+a) Siempre, en cualquier tarea
+*b) En trabajos a más de 2 metros de altura
+c) Solo si lo pide el cliente
+
+¿Cuándo se revisa el arnés?
+*a) Antes de cada uso
+b) Una vez por año</pre>
+<ul>
+<li>Cada pregunta necesita al menos 2 opciones y <b>una sola</b> correcta.</li>
+<li>Cada pregunta vale lo mismo. Con 5 preguntas, cada una suma 20 %: con un mínimo de 70 % hacen falta 4 correctas.</li>
+<li>Al editar un curso, la respuesta correcta aparece marcada con * para que puedas cambiarla.</li>
+<li>Si cambiás las preguntas de un curso que ya tiene resultados, los resultados anteriores se conservan tal como se guardaron.</li>
+</ul>
+<div class="nota">Borrar un curso borra también todos sus resultados. Si solo querés que deje de verse, ponelo <b>Inactivo</b>.</div>
+</section>
+
+<section>
+<h2>6. Ver quién aprobó (Estadísticas)</h2>
+<ul>
+<li>Elegí un curso o <b>Todos los cursos</b> en el selector de arriba.</li>
+<li>Por cada empleado ves el <b>estado</b> (<span class="tag ok">Aprobado</span>, <span class="tag crit">No aprobó</span>, <span class="tag warn">Sin realizar</span>), su <b>puntaje</b> (el mejor), los <b>intentos</b> y la <b>fecha</b>.</li>
+<li>En los aprobados, el botón <b>Certificado</b> abre el certificado para imprimirlo o guardarlo.</li>
+<li><b>Por empleado:</b> cuántos cursos aprobó y su puntaje promedio.</li>
+<li><b>Exportar CSV:</b> descarga la tabla para abrirla en Excel.</li>
+</ul>
+</section>
+
+<section>
+<h2>7. Pendientes y avisos</h2>
+<ol>
+<li>Entrá a <b>Pendientes y avisos</b>: cada curso lista quién no lo aprobó, con su situación, los intentos y su email. Los plazos vencidos se marcan en rojo.</li>
+<li>Tocá <b>Avisar a estos</b> (un curso) o <b>Avisar a todos los pendientes</b>.</li>
+<li>La app arma el mensaje. Elegí:
+<ul>
+<li><b>Abrir en mi correo:</b> abre tu programa de correo con los destinatarios en copia oculta, listo para enviar.</li>
+<li><b>Copiar mensaje (WhatsApp):</b> lo copia para que lo pegues donde quieras.</li>
+</ul></li>
+</ol>
+<p>Además, el <b>Panel</b> muestra los avisos de pendientes y los resultados nuevos cada vez que entrás.</p>
+<div class="nota">La app <b>no envía correos sola</b>: el aviso lo mandás vos con un clic. Revisá <b>Pendientes y avisos</b> o el <b>Panel</b> con frecuencia.</div>
+</section>
+
+<section>
+<h2>8. El certificado</h2>
+<p>Incluye el logo de IPE ENERGIA, el nombre y DNI del empleado, el curso aprobado, el puntaje, la fecha, la firma de Jorge Tacco (Gerente de CSSMA), la leyenda <b>Elaborado por Sistema de Gestión Integrado IPE ENERGIA</b> y un código de verificación.</p>
+</section>
+
+<section>
+<h2>9. Copia de seguridad</h2>
+<p>En <b>Copia de seguridad → Descargar copia (JSON)</b> se guarda un archivo con empleados, cursos y resultados. Guardalo en un lugar seguro: contiene los DNI.</p>
+</section>
+
+<section>
+<h2>10. Problemas frecuentes</h2>
+<table>
+<tr><th>Qué pasa</th><th>Qué hacer</th></tr>
+<tr><td>«Usuario o contraseña incorrectos»</td><td>Revisá que el nombre y apellido estén como los cargó el administrador y que la contraseña sea el DNI sin espacios. Si sigue, pedile al administrador que verifique que estés cargado.</td></tr>
+<tr><td>«Tu usuario no tiene acceso»</td><td>No estás dado de alta o fuiste desactivado. Avisale al administrador.</td></tr>
+<tr><td>No veo ningún curso</td><td>No tenés cursos asignados o el curso está inactivo.</td></tr>
+<tr><td>No puedo rendir de nuevo</td><td>Ese curso ya está aprobado: abrí tu certificado desde <b>Mis cursos</b>.</td></tr>
+<tr><td>El certificado sale cortado al imprimir</td><td>Elegí hoja <b>A4 horizontal</b> y desactivá «Encabezados y pies de página» en las opciones de impresión.</td></tr>
+<tr><td>La página muestra datos viejos</td><td>Recargá con <b>Ctrl + F5</b> (en el celular, cerrá y volvé a abrir el navegador).</td></tr>
+</table>
+</section>
+
+<section>
+<h2>11. Aclaraciones</h2>
+<ul>
+<li>La contraseña es el DNI y no se puede cambiar. Quien conozca el DNI de un compañero podría entrar a su cuenta, por eso no compartas el link de ingreso fuera de la empresa.</li>
+<li>La evaluación se corrige en el navegador. Es una herramienta de capacitación interna, no un examen con control estricto.</li>
+<li>Los datos se guardan en la nube (Firebase) y los ve el administrador; cada empleado solo ve lo suyo.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

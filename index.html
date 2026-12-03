@@ -154,6 +154,7 @@ function loginView(msg){
   <form id="lf"><label>Usuario (nombre y apellido)</label><input name="u" autocomplete="username" required>
   <label>Contraseña (DNI)</label><input name="p" type="password" autocomplete="current-password" required>
   <p id="le" style="color:var(--crit);min-height:20px">${esc(msg||"")}</p><button class="btn big" style="width:100%">Ingresar</button></form>
+  <p style="text-align:center;margin:12px 0 0"><a href="guia.html" target="_blank">Manual de usuario</a></p>
   ${c?'<p class="mut" style="font-size:12px;margin-top:14px">Datos compartidos en la nube. Administrador: usuario <b>admin</b>.</p>':'<p class="mut" style="font-size:12px;margin-top:14px">Modo local de prueba (los datos quedan solo en este navegador). Administrador: <b>admin</b> / <b>admin123</b>. Empleado de ejemplo: <b>Juan Pérez</b> / <b>30111222</b>.</p>'}</div>`;
   $("#lf").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),un=uname(f.get("u")),pw=dniOf(f.get("p")),le=$("#le");
     if(c){try{await FB.AU.signInWithEmailAndPassword(FB.auth,un+NOMAIL,pw)}catch(err){le.textContent=["auth/invalid-credential","auth/wrong-password","auth/user-not-found","auth/invalid-email"].includes(err.code)?"Usuario o contraseña incorrectos":"Error: "+err.code}return}
