@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video: Políticas de Calidad, Ambiente y Seguridad Pública EPEN</title>
+<style>
+:root{--ink:#16262c;--bg:#0b1d22}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,Segoe UI,Roboto,Calibri,Arial,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:8px;gap:8px}
+#stage{position:relative;width:min(100%,calc((100vh - 130px) * 16 / 9));aspect-ratio:16/9;background:#f3f8f9;border-radius:12px;overflow:hidden;--u:10px}
+#stage.full{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0}
+.dense{gap:calc(var(--u)*1)}.dense li{font-size:calc(var(--u)*2.7);gap:calc(var(--u)*1.4)}.dense li .ic{width:calc(var(--u)*4.6);height:calc(var(--u)*4.6);font-size:calc(var(--u)*2.4)}
+.slide{position:absolute;inset:0;padding:calc(var(--u)*3) calc(var(--u)*6) calc(var(--u)*7);display:none;flex-direction:column;justify-content:center;gap:calc(var(--u)*1.6);animation:in .5s ease}
+.slide.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(calc(var(--u)*1.2))}to{opacity:1;transform:none}}
+.tag{align-self:flex-start;background:var(--c);color:#fff;font-weight:700;font-size:calc(var(--u)*2.2);padding:calc(var(--u)*.5) calc(var(--u)*1.6);border-radius:999px}
+h2{margin:0;font-size:calc(var(--u)*5.4);line-height:1.1;color:var(--c)}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(var(--u)*1.5)}
+li{display:flex;align-items:center;gap:calc(var(--u)*1.8);font-size:calc(var(--u)*3.3);line-height:1.2;font-weight:600;opacity:0;transform:translateY(calc(var(--u)*1));transition:.5s}
+li.show{opacity:1;transform:none}
+li .ic{flex:none;width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*3.2)}
+li small{display:block;font-weight:400;font-size:.62em;color:#4b5f66}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*2)}
+.grid li{flex-direction:column;text-align:center;background:#fff;border-radius:calc(var(--u)*1.5);padding:calc(var(--u)*2.4) calc(var(--u)*1.2);box-shadow:0 2px 10px #0002;font-size:calc(var(--u)*2.9)}
+.grid li .ic{width:calc(var(--u)*8);height:calc(var(--u)*8);font-size:calc(var(--u)*4.4)}
+.dark{background:#0e3b43;color:#fff}.dark h2{color:#fff}.dark .tag{background:#a4cc39;color:#0e3b43}
+.dark li{color:#fff}.dark li .ic{background:#a4cc39;color:#0e3b43}
+.alert{background:#b3261e;color:#fff;text-align:center;align-items:center}.alert h2{color:#fff}
+.alert li{justify-content:center;font-size:calc(var(--u)*5.4);font-weight:800}.alert .tag{background:#fff;color:#b3261e;align-self:center}
+.logo{position:absolute;top:calc(var(--u)*2);right:calc(var(--u)*2.4);width:calc(var(--u)*13);height:calc(var(--u)*9.2);background:#fff url(logo-ipe.jpg) center 50%/cover;border-radius:calc(var(--u)*1.2);box-shadow:0 1px 6px #0003}
+#sub{position:absolute;left:0;right:0;bottom:0;padding:calc(var(--u)*1.1) calc(var(--u)*3);background:#000b;color:#fff;font-size:calc(var(--u)*2.3);text-align:center;min-height:calc(var(--u)*5);display:none}
+#sub.on{display:block}
+#start{position:absolute;inset:0;background:#0e3b43f2;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2);text-align:center;padding:calc(var(--u)*4);z-index:5}
+#start h1{margin:0;font-size:calc(var(--u)*4.6)}#start p{margin:0;font-size:calc(var(--u)*2.6);max-width:80%}
+#start button{font-size:calc(var(--u)*3.2);padding:calc(var(--u)*1.2) calc(var(--u)*4);border:0;border-radius:999px;background:#a4cc39;color:#0e3b43;font-weight:800;cursor:pointer}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;width:min(100%,900px);color:#cfe0e4;font-size:14px}
+.bar button,.bar select{background:#1c3a42;color:#fff;border:1px solid #2f5560;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+.bar button:hover{background:#25505b}.bar select{max-width:210px}
+#prog{flex:1 1 100%;height:6px;background:#1c3a42;border-radius:4px;overflow:hidden}#prog i{display:block;height:100%;width:0;background:#a4cc39;transition:width .4s}
+a.btn{display:inline-block;margin-top:calc(var(--u)*1);background:#a4cc39;color:#0e3b43;font-weight:800;text-decoration:none;font-size:calc(var(--u)*3);padding:calc(var(--u)*1.2) calc(var(--u)*3.6);border-radius:999px}
+#msg{color:#ffd27a;font-size:13px;text-align:center;min-height:16px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="logo"></div>
+  <div id="slides"></div>
+  <div id="sub"></div>
+  <div id="start"><h1>Políticas de Calidad, Ambiente y Seguridad Pública EPEN</h1><p>Video de inducción con voz. Subí el volumen y tocá el botón para empezar. Dura unos 8 minutos.</p><button id="go">▶ Empezar</button></div>
+</div>
+<div class="bar">
+  <button id="prev" title="Anterior">⏮</button><button id="pp" title="Pausa / continuar">⏸ Pausa</button><button id="next" title="Siguiente">⏭</button>
+  <select id="rate" title="Velocidad de la voz"><option value="0.8">Voz lenta</option><option value="0.92" selected>Voz normal</option><option value="1.1">Voz rápida</option></select>
+  <button id="cc" title="Subtítulos">💬 Subtítulos</button><select id="voz" title="Voz"></select><button id="fs" title="Pantalla completa">⛶</button>
+  <div id="prog"><i></i></div>
+</div>
+<div id="msg"></div>
+<script>
+"use strict";
+/* Cada diapositiva: tag, titulo, color, tipo (dark|alert|grid) y partes: v = lo que dice la voz, t = texto en pantalla, i = ícono */
+const SL=[
+{k:"dark",c:"#0e3b43",tag:"Inducción",h:"Políticas de Calidad, Ambiente y Seguridad Pública EPEN",p:[
+ {v:"Hola, te damos la bienvenida. En este video vamos a conocer tres políticas de EPEN: la de Calidad, la Ambiental y la de Seguridad Pública."},
+ {v:"Son compromisos que nos alcanzan a todos: al personal propio y al contratado."},
+ {v:"Al final del video vas a rendir una evaluación sencilla, con preguntas de la vida diaria del trabajo. Prestá atención, que es fácil."}]},
+{c:"#0a7e8c",grid:1,tag:"Para empezar",h:"¿Qué es una política?",p:[
+ {v:"Una política es un compromiso que asume la empresa, y que tenemos que cumplir todos."},
+ {v:"EPEN tiene tres políticas que vamos a ver hoy."},
+ {i:"✔",t:"Calidad",v:"La primera es la política de Calidad: hacer bien las cosas."},
+ {i:"🌎",t:"Ambiente",v:"La segunda es la política Ambiental: cuidar el medio ambiente."},
+ {i:"🛡",t:"Seguridad Pública",v:"Y la tercera es la política de Seguridad Pública: cuidar a las personas que no trabajan con nosotros."}]},
+{c:"#0a7e8c",tag:"Parte 1 · Calidad",h:"Hacer las cosas bien",p:[
+ {i:"⚡",t:"EPEN transporta energía eléctrica",v:"EPEN presta el servicio de transporte de energía eléctrica en la región del Comahue."},
+ {i:"✔",t:"Calidad es hacer bien las cosas, con los procedimientos",v:"Calidad en mi trabajo es hacer las cosas bien, siguiendo los procedimientos."},
+ {i:"💡",t:"Así el servicio no se corta y nadie sale perjudicado",v:"Así el servicio no se corta, y nadie sale perjudicado."}]},
+{c:"#0a7e8c",tag:"Parte 1 · Calidad",h:"Los compromisos de Calidad",p:[
+ {i:"1",t:"Dar un servicio continuo",v:"Primero: dar un servicio continuo, cumpliendo las reglas de la actividad."},
+ {i:"2",t:"Que los organismos de control estén conformes",v:"Segundo: que los organismos de control, como el e ene erre e, estén conformes con nuestro trabajo."},
+ {i:"3",t:"Revisar los objetivos y controlar que se cumplan",v:"Tercero: revisar cada tanto nuestros objetivos y controlar que se cumplan."},
+ {i:"4",t:"Capacitar al personal",v:"Cuarto: capacitar al personal, para mejorar la forma en que trabajamos."},
+ {i:"5",t:"Proveedores y contratistas también cumplen",v:"Quinto: pedir que los proveedores y contratistas también cumplan con la calidad."},
+ {i:"6",t:"Darla a conocer y trabajar en equipo",v:"Y sexto: dar a conocer esta política a todos, y trabajar en solidaridad con las demás empresas del sector eléctrico."}]},
+{c:"#0a7e8c",tag:"Parte 1 · Calidad",h:"¿Qué hago yo?",p:[
+ {i:"📋",t:"Sigo los procedimientos",v:"Yo sigo los procedimientos y las instrucciones de trabajo."},
+ {i:"✏",t:"Completo los registros con datos reales",v:"Completo los registros con letra clara y con datos reales."},
+ {i:"📣",t:"Si algo no se hizo bien, aviso a mi supervisor",v:"Si veo que algo no se hizo como corresponde, aviso a mi supervisor."},
+ {i:"❓",t:"Si no entiendo, pregunto",v:"Y si no entiendo una tarea, pregunto. Preguntar no es de ignorantes, es de gente responsable."}]},
+{c:"#3f8f2b",tag:"Parte 2 · Ambiente",h:"Cuidar el medio ambiente",p:[
+ {v:"El medio ambiente es todo lo que nos rodea."},
+ {i:"⛰",t:"El suelo",v:"El suelo."},{i:"💧",t:"El agua",v:"El agua."},{i:"🌬",t:"El aire",v:"El aire."},{i:"🌳",t:"Las plantas y los animales",v:"Las plantas y los animales."},
+ {v:"Si lo cuidamos hoy, lo van a poder disfrutar también nuestros hijos."}]},
+{c:"#3f8f2b",tag:"Parte 2 · Ambiente",h:"Los compromisos Ambientales",p:[
+ {i:"1",t:"Cumplir las leyes y normas ambientales",v:"Primero: cumplir las leyes y las normas ambientales."},
+ {i:"2",t:"Usar bien los recursos: agua, combustible, energía",v:"Segundo: usar bien los recursos. No desperdiciar agua, combustible, energía ni materiales."},
+ {i:"3",t:"Generar menos residuos, reciclar y reutilizar",v:"Tercero: generar menos residuos, tirarlos donde corresponde, y reciclar o volver a usar cuando se puede."},
+ {i:"4",t:"Evitar daños al ambiente con nuestro trabajo",v:"Cuarto: evitar daños al ambiente con nuestro trabajo."},
+ {i:"5",t:"Ponerse metas, controlarlas y mejorar",v:"Quinto: ponernos metas, controlarlas y mejorar siempre."},
+ {i:"6",t:"Capacitar y elegir proveedores que cuiden el ambiente",v:"Y sexto: capacitar al personal y elegir proveedores que también cuiden el ambiente."}]},
+{c:"#3f8f2b",tag:"Parte 2 · Ambiente",h:"¿Qué hago yo?",p:[
+ {i:"♻",t:"Separo los residuos, cada uno en su recipiente",v:"Yo separo los residuos: cada uno en su recipiente."},
+ {i:"🚫",t:"No tiro basura, aceite, combustible ni pintura al suelo ni al agua",v:"No tiro basura, aceite, combustible ni pintura al suelo ni al agua."},
+ {i:"📞",t:"Si hay un derrame, aviso enseguida a mi supervisor",v:"Si hay un derrame, aviso enseguida a mi supervisor. No lo tapo con tierra."},
+ {i:"🔌",t:"Apago motores y luces cuando no los uso",v:"Apago los motores y las luces cuando no los uso."},
+ {i:"🧹",t:"Dejo el lugar limpio",v:"Y al terminar, dejo el lugar limpio."}]},
+{c:"#c8501e",tag:"Parte 3 · Seguridad Pública",h:"Cuidar a las personas de afuera",p:[
+ {v:"La seguridad pública es cuidar que nuestro trabajo y nuestras instalaciones no lastimen a otras personas."},
+ {i:"👨‍👩‍👧",t:"Vecinos, chicos, gente que pasa",v:"Hablamos de vecinos, de chicos, de gente que pasa por el lugar."},
+ {i:"⚡",t:"Líneas, torres y estaciones son peligrosas para quien no sabe trabajar con ellas",v:"Las líneas, las torres y las estaciones eléctricas son peligrosas para quien no sabe cómo trabajar con ellas."}]},
+{c:"#c8501e",tag:"Parte 3 · Seguridad Pública",h:"Los compromisos de Seguridad Pública",p:[
+ {i:"1",t:"Cumplir las leyes de seguridad pública",v:"Primero: cumplir las leyes municipales, provinciales y nacionales de seguridad pública."},
+ {i:"2",t:"Reducir los riesgos de nuestro trabajo",v:"Segundo: reducir los riesgos de nuestras actividades, instalaciones y proyectos."},
+ {i:"3",t:"Revisar, controlar y mejorar",v:"Tercero: revisar los objetivos, controlar que se cumplan y mejorar."},
+ {i:"4",t:"Capacitar al personal",v:"Cuarto: capacitar al personal."},
+ {i:"5",t:"Dar a conocer la política a todos",v:"Y quinto: dar a conocer esta política al personal, clientes, proveedores, contratistas y público."}]},
+{c:"#c8501e",tag:"Parte 3 · Seguridad Pública",h:"¿Qué hago yo?",p:[
+ {i:"🚧",t:"Señalizo y cierro la zona de trabajo",v:"Yo señalizo y cierro la zona de trabajo, para que no entre gente de afuera."},
+ {i:"✋",t:"Si alguien se acerca, le pido que se retire",v:"Si alguien se acerca, le pido que se retire, con buenos modos."},
+ {i:"🔒",t:"Dejo portones y puertas bien cerrados",v:"Dejo los portones y las puertas de las instalaciones bien cerrados."},
+ {i:"⛔",t:"No subo a una torre sin autorización",v:"No subo a una torre ni entro a una instalación sin autorización."},
+ {i:"📞",t:"Si veo un cerco roto o algo dañado, aviso",v:"Y si veo un cerco roto o algo dañado, lo aviso."}]},
+{k:"alert",c:"#b3261e",tag:"¡Muy importante!",h:"Si ves un cable caído",p:[
+ {v:"Muy importante. Si ves un cable caído en el suelo, acordate de estas tres cosas."},
+ {i:"🚶",t:"ME ALEJO",v:"Uno: me alejo."},
+ {i:"✋",t:"NO LO TOCO",v:"Dos: nunca lo toco, ni yo ni nadie."},
+ {i:"📞",t:"AVISO ENSEGUIDA",v:"Y tres: aviso enseguida a mi supervisor."}]},
+{c:"#0a7e8c",grid:1,tag:"Para recordar",h:"Lo que tenés que llevarte",p:[
+ {i:"✔",t:"Calidad: hago las cosas bien, con los procedimientos",v:"Calidad: hago las cosas bien, siguiendo los procedimientos."},
+ {i:"🌎",t:"Ambiente: cuido el suelo, el agua y el aire",v:"Ambiente: cuido el suelo, el agua y el aire."},
+ {i:"🛡",t:"Seguridad Pública: cuido a las personas de afuera",v:"Seguridad Pública: cuido a las personas de afuera."},
+ {v:"Y ante cualquier duda o problema, siempre aviso a mi supervisor."}]},
+{k:"dark",c:"#0e3b43",tag:"Final",h:"Ahora, la evaluación",end:1,p:[
+ {v:"Terminamos el video. Ahora te toca rendir la evaluación."},
+ {i:"📝",t:"Son 9 preguntas, con 3 opciones cada una",v:"Son nueve preguntas, con tres opciones cada una."},
+ {i:"✔",t:"Se aprueba con 7 respuestas correctas",v:"Se aprueba con siete respuestas correctas, y si no te sale, podés volver a intentarlo."},
+ {v:"Tocá el botón de la pantalla para ir a la evaluación. Mucha suerte."}]}
+];
+const $=s=>document.querySelector(s),stage=$("#stage"),box=$("#slides"),sub=$("#sub");
+let si=0,pi=0,playing=false,tok=0,rate=.92,voice=null,voices=[],subs=true,noVoice=false;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function fit(){stage.style.setProperty("--u",(stage.clientWidth/100)+"px")}
+addEventListener("resize",fit);new ResizeObserver(fit).observe(stage);
+/* dibujo de diapositivas */
+box.innerHTML=SL.map((s,n)=>{const items=s.p.filter(x=>x.t);
+ return `<section class="slide ${s.k||""}" data-n="${n}" style="--c:${s.c}"><span class="tag">${esc(s.tag)}</span><h2>${esc(s.h)}</h2>
+ <ul class="${s.grid?"grid":items.length>=5?"dense":""}">${items.map(x=>`<li data-p="${s.p.indexOf(x)}"><span class="ic">${x.i}</span><span>${esc(x.t)}</span></li>`).join("")}</ul>
+ ${s.end?'<a class="btn" href="./">Ir a la evaluación →</a>':""}</section>`}).join("");
+const slides=[...box.children];
+function show(n){si=Math.max(0,Math.min(SL.length-1,n));pi=0;slides.forEach((e,k)=>{e.classList.toggle("on",k===si);e.querySelectorAll("li").forEach(l=>l.classList.remove("show"))});
+ $("#prog i").style.width=((si+1)/SL.length*100)+"%";sub.textContent=""}
+/* voz */
+function loadVoices(){voices=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));
+ const score=v=>(/natural|online/i.test(v.name)?10:0)+(/es[-_]AR/i.test(v.lang)?5:/es[-_]US/i.test(v.lang)?4:/es[-_]MX/i.test(v.lang)?3:/es[-_]419/i.test(v.lang)?3:0)+(/google|microsoft|apple|monica|paulina|sabina|elena|helena|jorge/i.test(v.name)?1:0);
+ voices.sort((a,b)=>score(b)-score(a));
+ $("#voz").innerHTML=voices.map((v,k)=>`<option value="${k}">${esc(v.name.replace(/Microsoft |Google /,""))} (${v.lang})</option>`).join("")||'<option>Sin voz</option>';
+ voice=voices[0]||null;noVoice=!voice;
+ $("#msg").textContent=noVoice?"Este dispositivo no tiene voz en español: el video sigue con subtítulos, sin sonido.":""}
+if("speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}else{noVoice=true;$("#msg").textContent="Este navegador no tiene voz: el video sigue con subtítulos, sin sonido."}
+$("#voz").onchange=e=>{voice=voices[+e.target.value]||voice;if(playing)restart()};
+$("#rate").onchange=e=>{rate=+e.target.value;if(playing)restart()};
+function speak(t,my){return new Promise(res=>{
+ const est=Math.max(1800,t.length*(noVoice?75:62)/(noVoice?1:rate)); let done=false;const end=()=>{if(!done){done=true;clearTimeout(w);res()}};
+ const w=setTimeout(end,noVoice?est:est*2.2+2500);
+ if(noVoice){return}
+ const u=new SpeechSynthesisUtterance(t);u.lang=voice.lang;u.voice=voice;u.rate=rate;u.onend=end;u.onerror=end;speechSynthesis.speak(u)})}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function run(){const my=++tok;playing=true;$("#pp").textContent="⏸ Pausa";
+ while(my===tok&&si<SL.length){const s=SL[si];
+  while(my===tok&&pi<s.p.length){const part=s.p[pi];
+   const li=slides[si].querySelector(`li[data-p="${pi}"]`);if(li)li.classList.add("show");
+   sub.textContent=part.v;sub.classList.toggle("on",subs);
+   await speak(part.v,my);if(my!==tok)return;await wait(450);if(my!==tok)return;pi++}
+  if(si>=SL.length-1){playing=false;$("#pp").textContent="↻ Ver de nuevo";return}
+  await wait(900);if(my!==tok)return;show(si+1)}}
+function stop(){tok++;playing=false;if("speechSynthesis" in window)speechSynthesis.cancel();$("#pp").textContent="▶ Continuar"}
+function restart(){stop();run()}
+$("#go").onclick=()=>{$("#start").style.display="none";show(0);run()};
+$("#pp").onclick=()=>{if($("#pp").textContent.includes("de nuevo")){show(0);run();return}playing?stop():run()};
+$("#next").onclick=()=>{const was=playing;stop();show(si+1);if(was)run()};
+$("#prev").onclick=()=>{const was=playing;stop();show(si-1);if(was)run()};
+$("#cc").onclick=()=>{subs=!subs;sub.classList.toggle("on",subs&&sub.textContent!=="")};
+$("#fs").onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else stage.requestFullscreen&&stage.requestFullscreen()};
+document.addEventListener("fullscreenchange",()=>{stage.classList.toggle("full",!!document.fullscreenElement);fit()});
+addEventListener("keydown",e=>{if(e.key==="ArrowRight")$("#next").click();else if(e.key==="ArrowLeft")$("#prev").click();else if(e.key===" "){e.preventDefault();$("#pp").click()}});
+addEventListener("pagehide",()=>{if("speechSynthesis" in window)speechSynthesis.cancel()});
+show(0);fit();
+</script>
+</body>
+</html>
