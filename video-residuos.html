@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video: Gestión de residuos</title>
+<style>
+:root{--ink:#16262c;--bg:#0b1d22}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,Segoe UI,Roboto,Calibri,Arial,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:8px;gap:8px}
+#stage{position:relative;width:min(100%,calc((100vh - 130px) * 16 / 9));aspect-ratio:16/9;background:#f3f8f9;border-radius:12px;overflow:hidden;--u:10px}
+#stage.full{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0}
+.dense{gap:calc(var(--u)*1)}.dense li{font-size:calc(var(--u)*2.7);gap:calc(var(--u)*1.4)}.dense li .ic{width:calc(var(--u)*4.6);height:calc(var(--u)*4.6);font-size:calc(var(--u)*2.4)}
+.slide{position:absolute;inset:0;padding:calc(var(--u)*3) calc(var(--u)*6) calc(var(--u)*7);display:none;flex-direction:column;justify-content:center;gap:calc(var(--u)*1.6);animation:in .5s ease}
+.slide.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(calc(var(--u)*1.2))}to{opacity:1;transform:none}}
+.tag{align-self:flex-start;background:var(--c);color:#fff;font-weight:700;font-size:calc(var(--u)*2.2);padding:calc(var(--u)*.5) calc(var(--u)*1.6);border-radius:999px}
+h2{margin:0;font-size:calc(var(--u)*5.4);line-height:1.1;color:var(--c)}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(var(--u)*1.5)}
+li{display:flex;align-items:center;gap:calc(var(--u)*1.8);font-size:calc(var(--u)*3.3);line-height:1.2;font-weight:600;opacity:0;transform:translateY(calc(var(--u)*1));transition:.5s}
+li.show{opacity:1;transform:none}
+li .ic{flex:none;width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*3.2)}
+li small{display:block;font-weight:400;font-size:.62em;color:#4b5f66}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*2)}
+.grid li{flex-direction:column;text-align:center;background:#fff;border-radius:calc(var(--u)*1.5);padding:calc(var(--u)*2.4) calc(var(--u)*1.2);box-shadow:0 2px 10px #0002;font-size:calc(var(--u)*2.9)}
+.grid li .ic{width:calc(var(--u)*8);height:calc(var(--u)*8);font-size:calc(var(--u)*4.4)}
+.dark{background:#0e3b43;color:#fff}.dark h2{color:#fff}.dark .tag{background:#a4cc39;color:#0e3b43}
+.dark li{color:#fff}.dark li .ic{background:#a4cc39;color:#0e3b43}
+.alert{background:#b3261e;color:#fff;text-align:center;align-items:center}.alert h2{color:#fff}
+.alert li{justify-content:center;font-size:calc(var(--u)*5.4);font-weight:800}.alert .tag{background:#fff;color:#b3261e;align-self:center}
+.logo{position:absolute;top:calc(var(--u)*2);right:calc(var(--u)*2.4);width:calc(var(--u)*13);height:calc(var(--u)*9.2);background:#fff url(logo-ipe.jpg) center 50%/cover;border-radius:calc(var(--u)*1.2);box-shadow:0 1px 6px #0003}
+#sub{position:absolute;left:0;right:0;bottom:0;padding:calc(var(--u)*1.1) calc(var(--u)*3);background:#000b;color:#fff;font-size:calc(var(--u)*2.3);text-align:center;min-height:calc(var(--u)*5);display:none}
+#sub.on{display:block}
+#start{position:absolute;inset:0;background:#0e3b43f2;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2);text-align:center;padding:calc(var(--u)*4);z-index:5}
+#start h1{margin:0;font-size:calc(var(--u)*4.6)}#start p{margin:0;font-size:calc(var(--u)*2.6);max-width:80%}
+#start button{font-size:calc(var(--u)*3.2);padding:calc(var(--u)*1.2) calc(var(--u)*4);border:0;border-radius:999px;background:#a4cc39;color:#0e3b43;font-weight:800;cursor:pointer}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;width:min(100%,900px);color:#cfe0e4;font-size:14px}
+.bar button,.bar select{background:#1c3a42;color:#fff;border:1px solid #2f5560;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+.bar button:hover{background:#25505b}.bar select{max-width:210px}
+#prog{flex:1 1 100%;height:6px;background:#1c3a42;border-radius:4px;overflow:hidden}#prog i{display:block;height:100%;width:0;background:#a4cc39;transition:width .4s}
+a.btn{display:inline-block;margin-top:calc(var(--u)*1);background:#a4cc39;color:#0e3b43;font-weight:800;text-decoration:none;font-size:calc(var(--u)*3);padding:calc(var(--u)*1.2) calc(var(--u)*3.6);border-radius:999px}
+body.frame{padding:0;background:#000}body.frame .bar,body.frame #msg{display:none}body.frame *{animation:none!important;transition:none!important}
+#msg{color:#ffd27a;font-size:13px;text-align:center;min-height:16px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="logo"></div>
+  <div id="slides"></div>
+  <div id="sub"></div>
+  <div id="start"><h1>Gestión de residuos: cada residuo a su lugar</h1><p>Video de inducción con voz. Subí el volumen y tocá el botón para empezar. Dura unos 7 minutos.</p><button id="go">▶ Empezar</button></div>
+</div>
+<div class="bar">
+  <button id="prev" title="Anterior">⏮</button><button id="pp" title="Pausa / continuar">⏸ Pausa</button><button id="next" title="Siguiente">⏭</button>
+  <select id="rate" title="Velocidad de la voz"><option value="0.8">Voz lenta</option><option value="0.92" selected>Voz normal</option><option value="1.1">Voz rápida</option></select>
+  <button id="cc" title="Subtítulos">💬 Subtítulos</button><select id="voz" title="Voz"></select><button id="fs" title="Pantalla completa">⛶</button>
+  <div id="prog"><i></i></div>
+</div>
+<div id="msg"></div>
+<script>
+"use strict";
+/* Cada diapositiva: tag, titulo, color, tipo (dark|alert|grid) y partes: v = lo que dice la voz, t = texto en pantalla, i = ícono */
+const SL=[
+{k:"dark",c:"#0e3b43",tag:"Inducción",h:"Gestión de residuos",p:[
+ {v:"Hola, te damos la bienvenida. En este video vamos a aprender a separar los residuos, y a saber a dónde va a parar cada uno."},
+ {v:"En nuestra empresa existe un procedimiento para esto: el Procedimiento Operativo cero tres, dentro del Sistema de Gestión Integrado."},
+ {v:"Al final del video vas a rendir una evaluación sencilla."}]},
+{c:"#3f8f2b",tag:"Para empezar",h:"Detrás de un procedimiento hay un propósito",p:[
+ {i:"✔",t:"Clasificar bien hace la gestión más fácil y rápida",v:"El procedimiento nos ayuda a clasificar los residuos. Y clasificar bien es lo más importante para gestionarlos de manera rápida y ordenada."},
+ {i:"♻",t:"Cada residuo se trata de manera distinta",v:"Porque cada residuo se trata de una manera distinta."},
+ {i:"📦",t:"El papel y el cartón no van con la yerba y la comida",v:"Por ejemplo, el papel y el cartón no terminan en el mismo lugar que la yerba o los alimentos húmedos."}]},
+{c:"#3f8f2b",tag:"Para empezar",h:"¿Dónde tiro cada cosa?",p:[
+ {i:"🗑",t:"En los recipientes de la zona de trabajo",v:"Los residuos se tiran en los recipientes que están en la zona de trabajo."},
+ {i:"🏷",t:"Cada recipiente tiene su bolsa y su cartel",v:"Cada recipiente tiene su bolsa y su cartel, que dice qué va adentro."},
+ {i:"👀",t:"Antes de tirar, leo el cartel",v:"Antes de tirar algo, leo el cartel."}]},
+{c:"#3f8f2b",tag:"Para empezar",h:"¿Por qué hay que separar?",p:[
+ {i:"⏳",t:"Cada residuo tarda un tiempo distinto en degradarse",v:"Cada residuo tarda un tiempo distinto en degradarse. Depende de qué está hecho, y del ambiente: la humedad, la temperatura y la acidez."},
+ {i:"🔍",t:"Por eso se separan según de qué están hechos",v:"Por eso es tan importante separarlos, según de qué están hechos."}]},
+{c:"#3f8f2b",tag:"Los 6 tipos",h:"Seis tipos de residuos",p:[
+ {v:"Vamos a ver seis tipos de residuos, y a dónde va a parar cada uno."},
+ {i:"1",t:"Húmedos (A1)",v:"Uno: los húmedos, que se identifican como A uno."},
+ {i:"2",t:"Secos (A2)",v:"Dos: los secos, que se identifican como A dos."},
+ {i:"3",t:"Papel y cartón corrugado",v:"Tres: el papel y el cartón corrugado."},
+ {i:"4",t:"Metálicos",v:"Cuatro: los metálicos."},
+ {i:"5",t:"Industriales",v:"Cinco: los industriales."},
+ {i:"6",t:"Peligrosos",v:"Y seis: los peligrosos."}]},
+{c:"#3f8f2b",tag:"Tipo 1 · Húmedos (A1)",h:"Residuos húmedos",p:[
+ {i:"🍎",t:"Restos de comida",v:"Los residuos húmedos, A uno, son los restos de comida."},
+ {i:"🍋",t:"Cáscaras, yerba y café",v:"Las cáscaras, la yerba y el café."},
+ {i:"➜",t:"Van a disposición final, en el relleno sanitario. No se reciclan.",v:"¿A dónde van? Se guardan en la bolsa bien cerrada y se llevan a disposición final, en el relleno sanitario. No se reciclan."}]},
+{c:"#3f8f2b",tag:"Tipo 2 · Secos (A2)",h:"Residuos secos",p:[
+ {i:"🧴",t:"Envases y botellas plásticas limpias",v:"Los residuos secos, A dos, son los envases y las botellas plásticas limpias."},
+ {i:"🥫",t:"Latas, vidrio, bolsas y envoltorios",v:"Las latas, el vidrio, las bolsas y los envoltorios."},
+ {i:"➜",t:"Lo reciclable se entrega a recicladores; el resto va a disposición final",v:"¿A dónde van? Se juntan limpios y secos. Lo que se puede reciclar se entrega a recicladores, y el resto va a disposición final."}]},
+{c:"#3f8f2b",tag:"Tipo 3 · Papel y cartón",h:"Papel y cartón corrugado",p:[
+ {i:"📄",t:"Hojas y diarios",v:"El papel y cartón corrugado son las hojas, los diarios y las cajas de cartón."},
+ {i:"📦",t:"Cajas de cartón",v:"Las cajas de cartón."},
+ {i:"➜",t:"Van a empresas especializadas en reciclaje",v:"¿A dónde van? A empresas especializadas en su reciclaje."},
+ {i:"⚠",t:"Tienen que estar limpios y secos",v:"Ojo: tienen que estar limpios y secos. Si se mojan o se ensucian con comida, ya no se pueden reciclar."}]},
+{c:"#3f8f2b",tag:"Tipo 4 · Metálicos",h:"Residuos metálicos",p:[
+ {i:"🔩",t:"Restos de chapas y caños",v:"Los residuos metálicos son los restos de chapas y de caños."},
+ {i:"⚙",t:"Alambres y piezas viejas",v:"Los alambres y las piezas viejas."},
+ {i:"💿",t:"Discos de corte y cepillos de alambre gastados",v:"Y los discos de corte y los cepillos de alambre ya gastados."},
+ {i:"➜",t:"Van a empresas que recuperan y reciclan metales (chatarra)",v:"¿A dónde van? Se juntan aparte y se entregan a empresas que recuperan y reciclan metales. Es lo que llamamos chatarra."}]},
+{c:"#3f8f2b",tag:"Tipo 5 · Industriales",h:"Residuos industriales",p:[
+ {i:"🪵",t:"Madera y virutas",v:"Los residuos industriales son, por ejemplo, la madera y las virutas."},
+ {i:"📦",t:"Restos de embalajes de obra",v:"Y los restos de embalajes de la obra."},
+ {i:"🚛",t:"Se juntan en volquetes",v:"Se juntan en volquetes."},
+ {i:"➜",t:"Los retira una empresa de servicios ambientales",v:"¿A dónde van? Los retira una empresa de servicios ambientales, que los lleva a disposición final en lugares habilitados."}]},
+{c:"#c8501e",tag:"Tipo 6 · Peligrosos",h:"Residuos peligrosos",p:[
+ {v:"Los residuos peligrosos necesitan un cuidado especial."},
+ {i:"🎨",t:"Pinturas y solventes",v:"Son, por ejemplo, las pinturas y los solventes."},
+ {i:"💨",t:"Aerosoles",v:"Los aerosoles."},
+ {i:"🛢",t:"Aceites, grasas, filtros y baterías usados",v:"Los aceites, las grasas, los filtros y las baterías usadas."},
+ {i:"🧽",t:"Trapos y ropa manchados con aceite o pintura",v:"Y los trapos o la ropa manchados con aceite o con pintura."}]},
+{c:"#c8501e",tag:"Tipo 6 · Peligrosos",h:"¿A dónde van los peligrosos?",p:[
+ {i:"🔒",t:"Recipiente exclusivo, cerrado y con cartel",v:"Los residuos peligrosos se guardan en un recipiente exclusivo, cerrado y con su cartel."},
+ {i:"🚚",t:"Los retira un transportista habilitado, con su documentación",v:"Los retira un transportista habilitado, con su documentación."},
+ {i:"🏭",t:"Un operador habilitado los trata y los elimina de forma segura",v:"Y un operador habilitado los trata y los elimina de forma segura."},
+ {i:"⛔",t:"Nunca con la basura común",v:"Nunca se tiran con la basura común."}]},
+{k:"alert",c:"#b3261e",tag:"¡Muy importante!",h:"La regla de oro",p:[
+ {v:"La regla de oro de la gestión de residuos."},
+ {i:"🗑",t:"CADA RESIDUO",v:"Cada residuo."},
+ {i:"➜",t:"A SU RECIPIENTE",v:"A su recipiente."},
+ {i:"⛔",t:"NUNCA MEZCLAR",v:"Y nunca mezclar. Un solo residuo peligroso en la bolsa común puede contaminar todo lo demás, y entonces nada se puede reciclar."}]},
+{c:"#0a7e8c",tag:"Orden y limpieza",h:"Un lugar ordenado es más seguro",p:[
+ {i:"🧹",t:"Evita muchos accidentes",v:"Un buen estado de orden y limpieza elimina muchos riesgos de accidente."},
+ {i:"📐",t:"Simplifica el trabajo y da más espacio",v:"Simplifica el trabajo y deja más espacio disponible."},
+ {i:"✨",t:"Mejora el aspecto y crea buenos hábitos",v:"Mejora el aspecto del lugar de trabajo y crea buenos hábitos."},
+ {i:"🔎",t:"Si hay desorden, busco la causa y la corrijo",v:"Si hay desorden o suciedad, tenemos que descubrir la causa y corregirla. Y revisar el orden y la limpieza cada tanto."}]},
+{c:"#3f8f2b",grid:1,tag:"Para recordar",h:"Lo que tenés que llevarte",p:[
+ {i:"👀",t:"Leo el cartel antes de tirar",v:"Leo el cartel antes de tirar."},
+ {i:"🗑",t:"Cada basura a su contenedor",v:"Cada basura, a su contenedor."},
+ {i:"☣",t:"Los peligrosos, siempre aparte",v:"Y los residuos peligrosos, siempre aparte."},
+ {v:"Pocas palabras bastan para un buen entendedor: cada basura a su contenedor."}]},
+{k:"dark",c:"#0e3b43",tag:"Final",h:"Ahora, la evaluación",end:1,p:[
+ {v:"Terminamos el video. Ahora te toca rendir la evaluación."},
+ {i:"📝",t:"Son 10 preguntas, con 3 opciones cada una",v:"Son diez preguntas, con tres opciones cada una."},
+ {i:"✔",t:"Se aprueba con 7 respuestas correctas",v:"Se aprueba con siete respuestas correctas, y si no te sale, podés volver a intentarlo."},
+ {v:"Tocá el botón de la pantalla para ir a la evaluación. Mucha suerte."}]}
+];
+const $=s=>document.querySelector(s),stage=$("#stage"),box=$("#slides"),sub=$("#sub");
+let si=0,pi=0,playing=false,tok=0,rate=.92,voice=null,voices=[],subs=true,noVoice=false;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function fit(){stage.style.setProperty("--u",(stage.clientWidth/100)+"px")}
+addEventListener("resize",fit);new ResizeObserver(fit).observe(stage);
+/* dibujo de diapositivas */
+box.innerHTML=SL.map((s,n)=>{const items=s.p.filter(x=>x.t);
+ return `<section class="slide ${s.k||""}" data-n="${n}" style="--c:${s.c}"><span class="tag">${esc(s.tag)}</span><h2>${esc(s.h)}</h2>
+ <ul class="${s.grid?"grid":items.length>=5?"dense":""}">${items.map(x=>`<li data-p="${s.p.indexOf(x)}"><span class="ic">${x.i}</span><span>${esc(x.t)}</span></li>`).join("")}</ul>
+ ${s.end?'<a class="btn" href="./">Ir a la evaluación →</a>':""}</section>`}).join("");
+const slides=[...box.children];
+function show(n){si=Math.max(0,Math.min(SL.length-1,n));pi=0;slides.forEach((e,k)=>{e.classList.toggle("on",k===si);e.querySelectorAll("li").forEach(l=>l.classList.remove("show"))});
+ $("#prog i").style.width=((si+1)/SL.length*100)+"%";sub.textContent=""}
+/* voz */
+function loadVoices(){voices=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));
+ const score=v=>(/natural|online/i.test(v.name)?10:0)+(/es[-_]AR/i.test(v.lang)?5:/es[-_]US/i.test(v.lang)?4:/es[-_]MX/i.test(v.lang)?3:/es[-_]419/i.test(v.lang)?3:0)+(/google|microsoft|apple|monica|paulina|sabina|elena|helena|jorge/i.test(v.name)?1:0);
+ voices.sort((a,b)=>score(b)-score(a));
+ $("#voz").innerHTML=voices.map((v,k)=>`<option value="${k}">${esc(v.name.replace(/Microsoft |Google /,""))} (${v.lang})</option>`).join("")||'<option>Sin voz</option>';
+ voice=voices[0]||null;noVoice=!voice;
+ $("#msg").textContent=noVoice?"Este dispositivo no tiene voz en español: el video sigue con subtítulos, sin sonido.":""}
+if("speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}else{noVoice=true;$("#msg").textContent="Este navegador no tiene voz: el video sigue con subtítulos, sin sonido."}
+$("#voz").onchange=e=>{voice=voices[+e.target.value]||voice;if(playing)restart()};
+$("#rate").onchange=e=>{rate=+e.target.value;if(playing)restart()};
+function speak(t,my){return new Promise(res=>{
+ const est=Math.max(1800,t.length*(noVoice?75:62)/(noVoice?1:rate)); let done=false;const end=()=>{if(!done){done=true;clearTimeout(w);res()}};
+ const w=setTimeout(end,noVoice?est:est*2.2+2500);
+ if(noVoice){return}
+ const u=new SpeechSynthesisUtterance(t);u.lang=voice.lang;u.voice=voice;u.rate=rate;u.onend=end;u.onerror=end;speechSynthesis.speak(u)})}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function run(){const my=++tok;playing=true;$("#pp").textContent="⏸ Pausa";
+ while(my===tok&&si<SL.length){const s=SL[si];
+  while(my===tok&&pi<s.p.length){const part=s.p[pi];
+   const li=slides[si].querySelector(`li[data-p="${pi}"]`);if(li)li.classList.add("show");
+   sub.textContent=part.v;sub.classList.toggle("on",subs);
+   await speak(part.v,my);if(my!==tok)return;await wait(450);if(my!==tok)return;pi++}
+  if(si>=SL.length-1){playing=false;$("#pp").textContent="↻ Ver de nuevo";return}
+  await wait(900);if(my!==tok)return;show(si+1)}}
+function stop(){tok++;playing=false;if("speechSynthesis" in window)speechSynthesis.cancel();$("#pp").textContent="▶ Continuar"}
+function restart(){stop();run()}
+$("#go").onclick=()=>{$("#start").style.display="none";show(0);run()};
+$("#pp").onclick=()=>{if($("#pp").textContent.includes("de nuevo")){show(0);run();return}playing?stop():run()};
+$("#next").onclick=()=>{const was=playing;stop();show(si+1);if(was)run()};
+$("#prev").onclick=()=>{const was=playing;stop();show(si-1);if(was)run()};
+$("#cc").onclick=()=>{subs=!subs;sub.classList.toggle("on",subs&&sub.textContent!=="")};
+$("#fs").onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else stage.requestFullscreen&&stage.requestFullscreen()};
+document.addEventListener("fullscreenchange",()=>{stage.classList.toggle("full",!!document.fullscreenElement);fit()});
+addEventListener("keydown",e=>{if(e.key==="ArrowRight")$("#next").click();else if(e.key==="ArrowLeft")$("#prev").click();else if(e.key===" "){e.preventDefault();$("#pp").click()}});
+addEventListener("pagehide",()=>{if("speechSynthesis" in window)speechSynthesis.cancel()});
+show(0);fit();
+/* Modo captura (#frame=diapositiva,parte): muestra un cuadro fijo, sin controles; se usa para generar el archivo de video */
+const fm=location.hash.match(/#frame=(\d+),(\d+)/);
+if(fm){document.body.classList.add("frame");$("#start").style.display="none";stage.classList.add("full");fit();show(+fm[1]);
+ slides[si].querySelectorAll("li").forEach(l=>{if(+l.dataset.p<=+fm[2])l.classList.add("show")});
+ sub.textContent=SL[si].p[+fm[2]].v;sub.classList.add("on")}
+</script>
+</body>
+</html>

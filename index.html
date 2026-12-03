@@ -32,6 +32,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .alert{padding:9px 12px;border-left:4px solid var(--warn);background:#fff8ec;border-radius:6px;margin-bottom:8px}.alert.crit{border-color:var(--crit);background:#fdecec}.alert.inf{border-color:var(--pri);background:#eef4fd}
 dialog{border:0;border-radius:12px;padding:20px;width:min(680px,95vw);max-height:92vh}dialog::backdrop{background:#0008}
 .mat{font-size:17px;line-height:1.55;margin:12px 0}.mat h3{margin:18px 0 4px;color:var(--pri);font-size:19px}.mat p{margin:6px 0}.mat li{margin:6px 0}
+.vid{width:100%;border-radius:8px;background:#000;margin:10px 0}
 .q{margin:16px 0}.q label.o{display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0}.q label.o input{width:auto}
 .video{position:relative;padding-bottom:56.25%;height:0;margin:10px 0}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px}
 .cert-ov{position:fixed;inset:0;background:#000a;z-index:50;overflow:auto;padding:20px;display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -254,7 +255,7 @@ function parsePreg(t){
     return {t:ls[0].replace(/^\d+\s*[.)-]\s*/,""),o,c}});
 }
 function vCursos(){
-  return `<div class="row"><button class="btn" data-a="cursoNuevo">＋ Nuevo curso</button><button class="btn sec" data-a="cargarInduccion">Cargar módulos de inducción (2)</button><button class="btn sec" data-a="cursoEjemplo">Cargar curso de ejemplo (EPP)</button></div>`+(S.cursos.length?`<div class="card tw"><table><tr><th>Curso</th><th>Preguntas</th><th>Aprueba con</th><th>Asignado a</th><th>Límite</th><th>Estado</th><th></th></tr>${S.cursos.map(c=>`<tr><td><b>${esc(c.titulo)}</b>${c.desc?"<br><small class='mut'>"+esc(c.desc)+"</small>":""}</td><td>${c.preg.length}</td><td>${c.aprob}%</td><td>${(c.asignados||[]).length?c.asignados.length+" empleado(s)":"Todos"}</td><td>${fdate(c.limite)}</td><td>${c.activo===false?'<span class="tag">Inactivo</span>':'<span class="tag ok">Activo</span>'}</td><td><button class="btn sm sec" data-a="cursoEd" data-id="${esc(c.id)}">Editar</button> <button class="btn sm danger" data-a="cursoDel" data-id="${esc(c.id)}">Borrar</button></td></tr>`).join("")}</table></div>`:empty("Todavía no hay cursos. Creá el primero con «Nuevo curso»."));
+  return `<div class="row"><button class="btn" data-a="cursoNuevo">＋ Nuevo curso</button><button class="btn sec" data-a="cargarInduccion">Cargar módulos de inducción (3)</button><button class="btn sec" data-a="cursoEjemplo">Cargar curso de ejemplo (EPP)</button></div>`+(S.cursos.length?`<div class="card tw"><table><tr><th>Curso</th><th>Preguntas</th><th>Aprueba con</th><th>Asignado a</th><th>Límite</th><th>Estado</th><th></th></tr>${S.cursos.map(c=>`<tr><td><b>${esc(c.titulo)}</b>${c.desc?"<br><small class='mut'>"+esc(c.desc)+"</small>":""}</td><td>${c.preg.length}</td><td>${c.aprob}%</td><td>${(c.asignados||[]).length?c.asignados.length+" empleado(s)":"Todos"}</td><td>${fdate(c.limite)}</td><td>${c.activo===false?'<span class="tag">Inactivo</span>':'<span class="tag ok">Activo</span>'}</td><td><button class="btn sm sec" data-a="cursoEd" data-id="${esc(c.id)}">Editar</button> <button class="btn sm danger" data-a="cursoDel" data-id="${esc(c.id)}">Borrar</button></td></tr>`).join("")}</table></div>`:empty("Todavía no hay cursos. Creá el primero con «Nuevo curso»."));
 }
 async function cursoForm(id){
   let c=id?await withAnswers(S.cursos.find(x=>x.id===id)):{id:uid(),titulo:"",desc:"",contenido:"",video:"",links:[],aprob:70,limite:"",asignados:[],activo:true,preg:[]};
@@ -262,7 +263,7 @@ async function cursoForm(id){
   dlg(id?"Editar curso":"Nuevo curso",`<label>Título *</label><input name="titulo" value="${esc(c.titulo)}" required>
   <label>Descripción breve</label><input name="desc" value="${esc(c.desc)}">
   <label>Material del curso (texto que lee el empleado). Formato: «## Título», «- viñeta», «1. paso» y **negrita**</label><textarea name="contenido" rows="7">${esc(c.contenido)}</textarea>
-  <label>Enlace a video (YouTube u otro, opcional)</label><input name="video" value="${esc(c.video)}" placeholder="https://…">
+  <label>Enlace a video (YouTube o archivo .mp4, opcional)</label><input name="video" value="${esc(c.video)}" placeholder="https://…">
   <label>Otros enlaces (PDF, presentación en Drive…): uno por línea, «Título | https://…»</label><textarea name="links" rows="3">${esc((c.links||[]).map(l=>l.t+" | "+l.url).join("\n"))}</textarea>
   <div class="row"><div class="grow"><label>Puntaje mínimo para aprobar (%)</label><input name="aprob" type="number" min="1" max="100" value="${c.aprob}" required></div><div class="grow"><label>Fecha límite (opcional)</label><input name="limite" type="date" value="${esc(c.limite)}"></div><div class="grow"><label>Estado</label><select name="activo"><option value="1" ${c.activo!==false?"selected":""}>Activo</option><option value="0" ${c.activo===false?"selected":""}>Inactivo (oculto)</option></select></div></div>
   <label>Empleados asignados (si no marcás ninguno, se asigna a TODOS)</label><div style="max-height:130px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px">${es.map(u=>`<label style="font-weight:400;margin:2px 0"><input type="checkbox" name="as" value="${esc(u.user)}" style="width:auto" ${(c.asignados||[]).includes(u.user)?"checked":""}> ${esc(u.name)}</label>`).join("")||'<span class="mut">Todavía no hay empleados.</span>'}</div>
@@ -337,7 +338,7 @@ function vMis(){
 function vCurso(){
   const c=ctx.c,y=/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/.exec(c.video||"");
   return `<div class="row"><button class="btn sec" data-a="volver">← Mis cursos</button></div><div class="card"><h2>${esc(c.titulo)}</h2>${c.desc?`<p class="mut">${esc(c.desc)}</p>`:""}
-  ${y?`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${y[1]}" allowfullscreen loading="lazy"></iframe></div>`:""}${c.video?`<p><a href="${esc(c.video)}" target="_blank" rel="noopener">▶ Abrir video</a></p>`:""}
+  ${y?`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${y[1]}" allowfullscreen loading="lazy"></iframe></div>`:""}${/\.mp4(\?.*)?$/i.test(c.video||"")?`<video class="vid" controls playsinline preload="metadata" src="${esc(c.video)}"></video>`:""}${c.video?`<p><a href="${esc(c.video)}" target="_blank" rel="noopener">▶ Abrir video</a></p>`:""}
   ${c.contenido?`<div class="mat">${fmt(c.contenido)}</div>`:""}${(c.links||[]).length?"<p><b>Material:</b><br>"+c.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">📎 ${esc(l.t)}</a>`).join("<br>")+"</p>":""}</div>
   <div class="card"><p>Cuando termines de estudiar el material, rendí la evaluación (${c.preg.length} preguntas; se aprueba con ${c.aprob}%).</p><button class="btn big" data-a="evaluar">Comenzar evaluación →</button></div>`;
 }
@@ -507,7 +508,84 @@ preg:[
 ["La obra tapa toda la vereda. ¿Por dónde pasa la gente?",["Por donde pueda, entre los autos","Por un pasaje en la calle, pegado al cordón y protegido con una valla firme","Por adentro de la obra"],1],
 ["De día, ¿de qué color son los indicadores que marcan un pozo o una zanja?",["Verdes","Azules","Rojos"],2],
 ["De noche, ¿cómo se señaliza un pozo o una zanja?",["Con balizas de luz roja, a batería","No hace falta, alcanza con la luz de la calle","Con un cartel blanco"],0],
-["Terminé el trabajo. ¿Qué hago con la tierra, los escombros y los materiales?",["Dejo un poco para seguir mañana","Los retiro todos y dejo el lugar limpio","Los dejo para que los levante otro"],1]]}
+["Terminé el trabajo. ¿Qué hago con la tierra, los escombros y los materiales?",["Dejo un poco para seguir mañana","Los retiro todos y dejo el lugar limpio","Los dejo para que los levante otro"],1]]},
+{titulo:"Gestión de residuos: cada residuo a su lugar",video:"https://sgi-ipe-energia1.github.io/cursos/videos/gestion-residuos.mp4",links:[],desc:"Cómo separar los residuos y a dónde va a parar cada tipo.",aprob:70,
+contenido:`## ¿Por qué separamos los residuos?
+Nuestra empresa tiene el **Procedimiento Operativo 03 (PO-03)**, dentro del Sistema de Gestión Integrado.
+Sirve para **clasificar bien los residuos** y gestionarlos de forma rápida y ordenada.
+**Cada residuo se trata distinto.** Por ejemplo, el papel y el cartón no terminan en el mismo lugar que la yerba o la comida húmeda.
+
+## ¿Dónde tiro cada cosa?
+- Los residuos se tiran en los **recipientes de la zona de trabajo**.
+- Cada recipiente tiene su **bolsa** y su **cartel** que dice qué va adentro.
+- **Antes de tirar, leo el cartel.**
+- Cada residuo tarda un tiempo distinto en degradarse, según de qué está hecho y del ambiente (humedad, temperatura, acidez). Por eso **hay que separarlos según sus componentes**.
+
+## Los 6 tipos de residuos y a dónde van
+
+## 1. Húmedos (A1)
+**Qué son:** restos de comida, cáscaras, yerba, café.
+**A dónde van:** a la bolsa bien cerrada y de ahí a **disposición final, en el relleno sanitario**. No se reciclan.
+
+## 2. Secos (A2)
+**Qué son:** envases y botellas plásticas limpias, latas, vidrio, bolsas y envoltorios.
+**A dónde van:** se juntan **limpios y secos**. Lo que se puede reciclar se **entrega a recicladores**, y el resto va a **disposición final**.
+
+## 3. Papel y cartón corrugado
+**Qué son:** hojas, diarios, cajas de cartón.
+**A dónde van:** se entregan a **empresas especializadas en reciclaje**.
+**Ojo:** tienen que estar **limpios y secos**. Si se mojan o se ensucian con comida, ya no sirven para reciclar.
+
+## 4. Metálicos
+**Qué son:** restos de chapas y caños, alambres, piezas viejas, discos de corte y cepillos de alambre gastados.
+**A dónde van:** se juntan aparte y se entregan a **empresas que recuperan y reciclan metales** (chatarra).
+
+## 5. Industriales
+**Qué son:** madera, virutas, restos de embalajes de obra.
+**A dónde van:** se juntan en **volquetes** y los retira una **empresa de servicios ambientales**, que los lleva a **disposición final en lugares habilitados**.
+
+## 6. Peligrosos
+**Qué son:** pinturas y solventes, aerosoles, aceites y grasas usados, filtros, baterías y pilas, y los **trapos o la ropa manchados con aceite o pintura**.
+**A dónde van:**
+- Se guardan en un **recipiente exclusivo, cerrado y con cartel**.
+- Los retira un **transportista habilitado**, **con su documentación**.
+- Un **operador habilitado** los trata y los elimina de forma segura.
+**Nunca** se tiran con la basura común.
+
+## La regla de oro
+- **Cada residuo, a su recipiente.**
+- **Nunca mezclar.** Un solo residuo peligroso en la bolsa común puede contaminar todo lo demás, y entonces nada se puede reciclar.
+
+## Orden y limpieza
+Un buen orden y limpieza:
+- **Evita muchos accidentes.**
+- **Simplifica el trabajo** y deja **más espacio**.
+- **Mejora el aspecto** del lugar y crea **buenos hábitos**.
+Si hay desorden o suciedad, **buscamos la causa y la corregimos**. Y revisamos el orden y la limpieza cada tanto.
+
+## ¿Qué hago yo?
+- **Leo el cartel** antes de tirar cualquier cosa.
+- Pongo **cada residuo en su recipiente**.
+- Mantengo **limpios y secos** el papel, el cartón y los envases.
+- Los **peligrosos van siempre aparte**, nunca con la basura común.
+- Si veo un residuo en el recipiente equivocado, **lo paso al correcto** o aviso a mi supervisor.
+- **Dejo el lugar limpio y ordenado.**
+
+## Para recordar
+- **Cada basura a su contenedor.**
+- **Peligrosos siempre aparte.**
+- **Papel y cartón, limpios y secos.**`,
+preg:[
+["¿Para qué sirve separar los residuos?",["Para que cada residuo vaya al lugar y al tratamiento que le corresponde","Para tardar más en limpiar","Para que haya más basura"],0],
+["Me sobró yerba y cáscaras de fruta. ¿Dónde las tiro?",["En papel y cartón","En el recipiente de residuos húmedos (A1)","En el recipiente de peligrosos"],1],
+["El papel y el cartón limpios, ¿a dónde van?",["Al relleno sanitario, junto con la comida","A empresas especializadas en reciclaje","Al recipiente de peligrosos"],1],
+["Restos de chapas y caños, ¿a dónde terminan?",["En el relleno sanitario","Quemados en el lugar","En empresas que reciclan metales"],2],
+["¿Quién retira los volquetes con residuos industriales, como la madera y las virutas?",["Una empresa de servicios ambientales","Cualquier vecino","Nadie, quedan en la obra"],0],
+["Tengo un trapo con aceite. ¿Dónde lo pongo?",["En la basura común","En el recipiente de residuos peligrosos","En el recipiente de papel y cartón"],1],
+["¿Cómo se retiran los residuos peligrosos?",["Los lleva cualquiera en su auto","Junto con la basura del barrio","Un transportista habilitado, con su documentación"],2],
+["¿Se pueden mezclar los residuos para ir más rápido?",["Sí, siempre","No, cada residuo va a su recipiente","Sí, pero solo de noche"],1],
+["¿Para qué sirve el orden y la limpieza?",["Evita accidentes y mejora el trabajo","Solo para que se vea lindo","Para que el jefe se enoje menos"],0],
+["Veo un residuo en el recipiente equivocado. ¿Qué hago?",["Lo dejo, no es mío","Lo escondo","Lo paso al recipiente correcto o aviso a mi supervisor"],2]]}
 ];
 async function cargarInduccion(){
   let n=0;
@@ -515,7 +593,7 @@ async function cargarInduccion(){
     if(S.cursos.some(c=>c.titulo===m.titulo))continue;
     const id=uid(),preg=[];
     for(let i=0;i<m.preg.length;i++)preg.push({t:m.preg[i][0],o:m.preg[i][1],h:await qh(id,i,m.preg[i][2])});
-    await put("cursos",{id,titulo:m.titulo,desc:m.desc,contenido:m.contenido,video:"",links:m.links||[],aprob:m.aprob,limite:"",asignados:[],activo:true,preg});n++;
+    await put("cursos",{id,titulo:m.titulo,desc:m.desc,contenido:m.contenido,video:m.video||"",links:m.links||[],aprob:m.aprob,limite:"",asignados:[],activo:true,preg});n++;
   }
   alert(n?"Se cargaron "+n+" módulo(s) de inducción. Podés editarlos desde la lista.":"Los módulos de inducción ya estaban cargados.");render();
 }
