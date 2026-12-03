@@ -254,7 +254,7 @@ function parsePreg(t){
     return {t:ls[0].replace(/^\d+\s*[.)-]\s*/,""),o,c}});
 }
 function vCursos(){
-  return `<div class="row"><button class="btn" data-a="cursoNuevo">＋ Nuevo curso</button><button class="btn sec" data-a="cargarInduccion">Cargar módulos de inducción (3)</button><button class="btn sec" data-a="cursoEjemplo">Cargar curso de ejemplo (EPP)</button></div>`+(S.cursos.length?`<div class="card tw"><table><tr><th>Curso</th><th>Preguntas</th><th>Aprueba con</th><th>Asignado a</th><th>Límite</th><th>Estado</th><th></th></tr>${S.cursos.map(c=>`<tr><td><b>${esc(c.titulo)}</b>${c.desc?"<br><small class='mut'>"+esc(c.desc)+"</small>":""}</td><td>${c.preg.length}</td><td>${c.aprob}%</td><td>${(c.asignados||[]).length?c.asignados.length+" empleado(s)":"Todos"}</td><td>${fdate(c.limite)}</td><td>${c.activo===false?'<span class="tag">Inactivo</span>':'<span class="tag ok">Activo</span>'}</td><td><button class="btn sm sec" data-a="cursoEd" data-id="${esc(c.id)}">Editar</button> <button class="btn sm danger" data-a="cursoDel" data-id="${esc(c.id)}">Borrar</button></td></tr>`).join("")}</table></div>`:empty("Todavía no hay cursos. Creá el primero con «Nuevo curso»."));
+  return `<div class="row"><button class="btn" data-a="cursoNuevo">＋ Nuevo curso</button><button class="btn sec" data-a="cargarInduccion">Cargar módulo de inducción (EPEN)</button><button class="btn sec" data-a="cursoEjemplo">Cargar curso de ejemplo (EPP)</button></div>`+(S.cursos.length?`<div class="card tw"><table><tr><th>Curso</th><th>Preguntas</th><th>Aprueba con</th><th>Asignado a</th><th>Límite</th><th>Estado</th><th></th></tr>${S.cursos.map(c=>`<tr><td><b>${esc(c.titulo)}</b>${c.desc?"<br><small class='mut'>"+esc(c.desc)+"</small>":""}</td><td>${c.preg.length}</td><td>${c.aprob}%</td><td>${(c.asignados||[]).length?c.asignados.length+" empleado(s)":"Todos"}</td><td>${fdate(c.limite)}</td><td>${c.activo===false?'<span class="tag">Inactivo</span>':'<span class="tag ok">Activo</span>'}</td><td><button class="btn sm sec" data-a="cursoEd" data-id="${esc(c.id)}">Editar</button> <button class="btn sm danger" data-a="cursoDel" data-id="${esc(c.id)}">Borrar</button></td></tr>`).join("")}</table></div>`:empty("Todavía no hay cursos. Creá el primero con «Nuevo curso»."));
 }
 async function cursoForm(id){
   let c=id?await withAnswers(S.cursos.find(x=>x.id===id)):{id:uid(),titulo:"",desc:"",contenido:"",video:"",links:[],aprob:70,limite:"",asignados:[],activo:true,preg:[]};
@@ -372,103 +372,77 @@ function cert(rid){
 
 /* ============ Módulos de inducción (se cargan con un botón; después se pueden editar) ============ */
 const INDUCCION=[
-{titulo:"Inducción 1: Política Ambiental",desc:"Cómo cuidamos el medio ambiente en el trabajo.",aprob:80,
-contenido:`## ¿Qué es la Política Ambiental?
-Es el **compromiso de EPEN** (Ente Provincial de Energía del Neuquén) de cuidar el medio ambiente mientras transporta energía eléctrica.
-Nos alcanza a **todos**: al personal propio y al contratado.
+{titulo:"Políticas de Calidad, Ambiente y Seguridad Pública EPEN",desc:"Las 3 políticas de EPEN en palabras simples: hacer bien las cosas, cuidar el ambiente y cuidar a las personas.",aprob:70,
+contenido:`## ¿De qué se trata este módulo?
+EPEN (Ente Provincial de Energía del Neuquén) tiene **3 políticas** que nos alcanzan a **todos**: al personal propio y al contratado.
+1. **Política de Calidad:** hacer bien las cosas.
+2. **Política Ambiental:** cuidar el medio ambiente.
+3. **Política de Seguridad Pública:** cuidar a las personas que no trabajan con nosotros.
+Una **política** es el compromiso que asume la empresa y que todos tenemos que cumplir.
 
-## ¿Qué es el medio ambiente?
-Es todo lo que nos rodea: el **suelo, el agua, el aire, las plantas y los animales**.
-Si lo cuidamos hoy, lo van a poder disfrutar también nuestros hijos.
-
-## Los 9 compromisos, en palabras simples
-1. **Cumplir las leyes** y las normas ambientales.
-2. **Usar bien los recursos:** no desperdiciar agua, combustible, energía ni materiales.
-3. **Generar menos residuos.** Tirarlos donde corresponde y, cuando se puede, reciclar o volver a usar.
-4. **Evitar daños al ambiente** con nuestro trabajo.
-5. **Ponernos metas** para mejorar siempre y evitar la contaminación.
-6. **Controlar** si cumplimos esas metas, con revisiones internas y externas.
-7. **Capacitar** al personal propio y contratado.
-8. **Elegir proveedores** que también cuiden el ambiente.
-9. **Dar a conocer** esta política al personal, a los clientes, a los proveedores y al público.
-
-## ¿Qué hago yo en mi trabajo?
-- **Separo los residuos:** cada uno en su recipiente.
-- **No tiro** basura, aceite, combustible ni pintura al suelo ni al agua.
-- Si hay un **derrame** de aceite o combustible, **aviso enseguida** a mi supervisor. No lo tapo con tierra.
-- **Apago** los motores y las luces cuando no los uso.
-- Al terminar, dejo el **lugar limpio**.
-- Si veo algo que **contamina**, lo aviso.`,
-preg:[
-["¿Qué quiere decir «cuidar el medio ambiente»?",["Cuidar el suelo, el agua, el aire y los animales","Cuidar solamente las máquinas","Cuidar solamente los edificios"],0],
-["Se derramó aceite en el suelo. ¿Qué hago?",["Lo tapo con tierra y sigo trabajando","Aviso enseguida a mi supervisor","Espero a que se seque solo"],1],
-["Terminé de tomar una gaseosa. ¿Dónde pongo la botella?",["Al costado del camino","Debajo de la camioneta","En el recipiente de residuos que corresponde"],2],
-["¿A quién alcanza la Política Ambiental?",["Solo a los jefes","Solo al personal de EPEN","A todos: personal propio y contratado"],2],
-["Voy a dejar de usar un vehículo o una máquina un buen rato. ¿Qué hago?",["La dejo prendida para después","La apago, así no gasto ni contamino de más","La dejo prendida pero más despacio"],1]]},
-{titulo:"Inducción 2: Política de Calidad",desc:"Qué es trabajar con calidad y por qué es importante.",aprob:80,
-contenido:`## ¿Qué es la Política de Calidad?
-Es el compromiso de EPEN de dar un **buen servicio** de transporte de energía eléctrica en la región del Comahue (Subsistema Neuquén).
-Lo hace a través de su Unidad Distro Neuquén y con un **Sistema de Gestión de la Calidad** basado en la norma internacional **ISO 9001**.
-
-## ¿Qué es la calidad en mi trabajo?
-Es **hacer las cosas bien, siguiendo los procedimientos**, para que el servicio no se corte y nadie salga perjudicado.
-
-## Palabras que vas a escuchar
-- **ENRE:** el ente nacional que controla el servicio eléctrico.
-- **MEM:** el Mercado Eléctrico Mayorista, del que EPEN forma parte junto con otras empresas.
-- **Mejora continua:** hacer cada vez mejor lo que hacemos.
-
-## Los compromisos de calidad
-1. Dar un **servicio continuo**, cumpliendo las reglas de la actividad.
-2. Lograr que los **organismos de control** estén conformes, con un sistema de calidad que mejora siempre.
-3. **Revisar cada tanto** nuestros objetivos de calidad.
-4. **Controlar** que se cumplan, con revisiones internas y externas.
-5. **Desarrollar las capacidades del personal** para mejorar los procesos.
-6. Pedir a **proveedores y contratistas** que también cumplan con la calidad.
-7. **Dar a conocer** esta política a todos.
-8. Trabajar en **solidaridad** con los demás agentes del MEM.
-
-## ¿Qué hago yo en mi trabajo?
+## Parte 1: Política de Calidad
+EPEN presta el servicio de **transporte de energía eléctrica** en la región del Comahue (Subsistema Neuquén). Trabaja con un Sistema de Gestión de la Calidad basado en la norma internacional **ISO 9001**.
+**¿Qué es la calidad en mi trabajo?** Es **hacer las cosas bien, siguiendo los procedimientos**, para que el servicio no se corte y nadie salga perjudicado.
+**Los compromisos, en palabras simples:**
+- Dar un **servicio continuo**, cumpliendo las reglas de la actividad.
+- Que los **organismos de control** (como el ENRE) estén conformes.
+- **Revisar** cada tanto los objetivos y **controlar** que se cumplan.
+- **Desarrollar las capacidades del personal** para mejorar los procesos.
+- Pedir a **proveedores y contratistas** que también cumplan con la calidad.
+- **Dar a conocer** la política a todos y trabajar en **solidaridad** con los demás agentes del Mercado Eléctrico Mayorista (MEM).
+**¿Qué hago yo?**
 - **Sigo los procedimientos** y las instrucciones de trabajo.
-- **Completo los registros** que me piden, con letra clara y datos reales.
+- **Completo los registros** con letra clara y datos reales.
 - Si algo **no se hizo como corresponde**, lo aviso a mi supervisor.
 - **Pregunto** cuando no entiendo una tarea.
-- **Cuido las herramientas y los equipos.**`,
-preg:[
-["¿Qué hace EPEN?",["Fabrica vehículos","Transporta energía eléctrica","Vende alimentos"],1],
-["¿Qué es la calidad en el trabajo?",["Hacer las cosas bien, siguiendo los procedimientos","Hacerlas lo más rápido posible, aunque salgan mal","Hacerlas cada uno a su manera"],0],
-["Veo que una tarea no se hizo como indica el procedimiento. ¿Qué hago?",["Me quedo callado, no es asunto mío","Aviso a mi supervisor","La arreglo a mi manera sin decir nada"],1],
-["¿Por qué es importante que el servicio de energía no se corte?",["Porque las personas y las empresas necesitan luz todos los días","Porque no es importante","Solo porque lo piden los jefes"],0],
-["¿Qué se les pide a los proveedores y contratistas?",["Que trabajen sin ningún control","Nada en particular","Que también cumplan con los requisitos de calidad"],2]]},
-{titulo:"Inducción 3: Política de Seguridad Pública",desc:"Cómo cuidamos a las personas que no trabajan con nosotros.",aprob:80,
-contenido:`## ¿Qué es la Seguridad Pública?
-Es cuidar que **nuestro trabajo y nuestras instalaciones no lastimen a otras personas**: vecinos, chicos, gente que pasa por el lugar.
-Las líneas, las torres y las estaciones eléctricas son **peligrosas** para quien no sabe cómo trabajar con ellas.
 
-## El compromiso de EPEN
-EPEN se compromete a transportar energía eléctrica **respetando a la sociedad** y **reduciendo los riesgos** que puede generar el servicio.
+## Parte 2: Política Ambiental
+EPEN se compromete a cuidar el **medio ambiente**: el suelo, el agua, el aire, las plantas y los animales. Si lo cuidamos hoy, lo van a poder disfrutar también nuestros hijos.
+**Los compromisos, en palabras simples:**
+- **Cumplir las leyes** y las normas ambientales.
+- **Usar bien los recursos:** no desperdiciar agua, combustible, energía ni materiales.
+- **Generar menos residuos:** tirarlos donde corresponde y, cuando se puede, reciclar o volver a usar.
+- **Evitar daños al ambiente** con nuestro trabajo.
+- Ponerse **metas**, controlarlas y mejorar siempre.
+- **Capacitar** al personal y **elegir proveedores** que también cuiden el ambiente.
+**¿Qué hago yo?**
+- **Separo los residuos:** cada uno en su recipiente.
+- **No tiro** basura, aceite, combustible ni pintura al suelo ni al agua.
+- Si hay un **derrame**, **aviso enseguida** a mi supervisor. No lo tapo con tierra.
+- **Apago** los motores y las luces cuando no los uso.
+- Al terminar, dejo el **lugar limpio**.
 
-## Los 6 principios, en palabras simples
-1. **Cumplir las leyes** municipales, provinciales y nacionales de seguridad pública.
-2. **Reducir los riesgos** de nuestras actividades, instalaciones y proyectos.
-3. **Revisar cada tanto** los objetivos de seguridad pública para mejorar y prevenir riesgos.
-4. **Controlar** que se cumplan, con revisiones internas y externas.
-5. **Capacitar** al personal para que sepa qué le toca hacer.
-6. **Dar a conocer** esta política al personal, a los clientes, a los proveedores, a los contratistas y al público.
-
-## ¿Qué hago yo en mi trabajo?
+## Parte 3: Política de Seguridad Pública
+La **seguridad pública** es cuidar que **nuestro trabajo y nuestras instalaciones no lastimen a otras personas**: vecinos, chicos, gente que pasa por el lugar. Las líneas, las torres y las estaciones eléctricas son **peligrosas** para quien no sabe cómo trabajar con ellas.
+**Los compromisos, en palabras simples:**
+- **Cumplir las leyes** municipales, provinciales y nacionales de seguridad pública.
+- **Reducir los riesgos** de nuestras actividades, instalaciones y proyectos.
+- **Revisar** los objetivos, **controlar** que se cumplan y mejorar.
+- **Capacitar** al personal.
+- **Dar a conocer** la política al personal, clientes, proveedores, contratistas y público.
+**¿Qué hago yo?**
 - **Señalizo y cierro** la zona de trabajo para que no entre gente de afuera.
 - Si alguien se acerca, **le pido que se retire** con buenos modos.
 - Dejo los **portones y las puertas** de las instalaciones bien cerrados.
 - **Nunca toco un cable caído.** Me alejo, no dejo que nadie se acerque y **aviso enseguida**.
 - **No subo** a una torre ni entro a una instalación sin autorización.
-- Si veo un **cerco roto**, un cartel caído o algo dañado, lo **aviso**.`,
+- Si veo un **cerco roto** o algo dañado, lo **aviso**.
+
+## Para recordar
+- **Calidad:** hago las cosas bien, con los procedimientos.
+- **Ambiente:** cuido el suelo, el agua y el aire.
+- **Seguridad pública:** cuido a las personas de afuera.
+- Ante la duda o un problema, **aviso a mi supervisor**.`,
 preg:[
-["¿Qué es la seguridad pública?",["Cuidar que nuestro trabajo no lastime a personas de afuera, como vecinos y gente que pasa","Cuidar solamente al personal","Cuidar solamente las herramientas"],0],
+["¿Qué es la calidad en el trabajo?",["Hacer las cosas bien, siguiendo los procedimientos","Hacerlas lo más rápido posible, aunque salgan mal","Hacerlas cada uno a su manera"],0],
+["Veo que una tarea no se hizo como indica el procedimiento. ¿Qué hago?",["Me quedo callado, no es asunto mío","Aviso a mi supervisor","La arreglo a mi manera sin decir nada"],1],
+["¿Qué se les pide a los proveedores y contratistas?",["Que trabajen sin ningún control","Nada en particular","Que también cumplan con los requisitos de calidad"],2],
+["¿Qué quiere decir «cuidar el medio ambiente»?",["Cuidar el suelo, el agua, el aire y los animales","Cuidar solamente las máquinas","Cuidar solamente los edificios"],0],
+["Se derramó aceite en el suelo. ¿Qué hago?",["Lo tapo con tierra y sigo trabajando","Aviso enseguida a mi supervisor","Espero a que se seque solo"],1],
+["Terminé de tomar una gaseosa. ¿Dónde pongo la botella?",["Al costado del camino","Debajo de la camioneta","En el recipiente de residuos que corresponde"],2],
 ["Veo un cable caído en el suelo. ¿Qué hago?",["Lo agarro con guantes para correrlo","Dejo que un compañero lo toque primero","Me alejo y aviso enseguida"],2],
 ["Una persona que no trabaja acá se acerca a la zona de trabajo. ¿Qué hago?",["La dejo pasar","Le pido que se retire y señalizo la zona","Hago como que no la veo"],1],
-["Encuentro el cerco de una instalación roto. ¿Qué hago?",["Aviso para que lo arreglen","No digo nada","Lo dejo así, seguro alguien lo ve"],0],
-["¿A quién se le comunica esta política?",["Solo a los gerentes","Solo al personal nuevo","A todos: personal, clientes, proveedores, contratistas y público"],2]]}
+["Encuentro el cerco de una instalación roto. ¿Qué hago?",["Aviso para que lo arreglen","No digo nada","Lo dejo así, seguro alguien lo ve"],0]]}
 ];
 async function cargarInduccion(){
   let n=0;
@@ -478,7 +452,7 @@ async function cargarInduccion(){
     for(let i=0;i<m.preg.length;i++)preg.push({t:m.preg[i][0],o:m.preg[i][1],h:await qh(id,i,m.preg[i][2])});
     await put("cursos",{id,titulo:m.titulo,desc:m.desc,contenido:m.contenido,video:"",links:[],aprob:m.aprob,limite:"",asignados:[],activo:true,preg});n++;
   }
-  alert(n?"Se cargaron "+n+" módulo(s) de inducción. Podés editarlos desde la lista.":"Los módulos de inducción ya estaban cargados.");render();
+  alert(n?"Se cargó el módulo de inducción. Podés editarlo desde la lista.":"El módulo de inducción ya estaba cargado.");render();
 }
 
 /* ============ Acciones ============ */
