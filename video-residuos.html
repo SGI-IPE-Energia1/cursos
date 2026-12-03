@@ -40,7 +40,7 @@ li small{display:block;font-weight:400;font-size:.62em;color:#4b5f66}
 .bar button:hover{background:#25505b}.bar select{max-width:210px}
 #prog{flex:1 1 100%;height:6px;background:#1c3a42;border-radius:4px;overflow:hidden}#prog i{display:block;height:100%;width:0;background:#a4cc39;transition:width .4s}
 a.btn{display:inline-block;margin-top:calc(var(--u)*1);background:#a4cc39;color:#0e3b43;font-weight:800;text-decoration:none;font-size:calc(var(--u)*3);padding:calc(var(--u)*1.2) calc(var(--u)*3.6);border-radius:999px}
-body.frame{padding:0;background:#000}body.frame .bar,body.frame #msg{display:none}body.frame *{animation:none!important;transition:none!important}
+body.frame{padding:0;background:#000}body.frame .bar,body.frame #msg,body.frame a.btn{display:none}body.frame *{animation:none!important;transition:none!important}
 #msg{color:#ffd27a;font-size:13px;text-align:center;min-height:16px}
 </style>
 </head>
@@ -136,9 +136,10 @@ const SL=[
  {v:"Pocas palabras bastan para un buen entendedor: cada basura a su contenedor."}]},
 {k:"dark",c:"#0e3b43",tag:"Final",h:"Ahora, la evaluación",end:1,p:[
  {v:"Terminamos el video. Ahora te toca rendir la evaluación."},
+ {i:"👆",t:"Volvé a la pantalla del curso y tocá «Comenzar evaluación»",v:"Volvé a la pantalla del curso y tocá el botón que dice: Comenzar evaluación."},
  {i:"📝",t:"Son 10 preguntas, con 3 opciones cada una",v:"Son diez preguntas, con tres opciones cada una."},
  {i:"✔",t:"Se aprueba con 7 respuestas correctas",v:"Se aprueba con siete respuestas correctas, y si no te sale, podés volver a intentarlo."},
- {v:"Tocá el botón de la pantalla para ir a la evaluación. Mucha suerte."}]}
+ {v:"Mucha suerte."}]}
 ];
 const $=s=>document.querySelector(s),stage=$("#stage"),box=$("#slides"),sub=$("#sub");
 let si=0,pi=0,playing=false,tok=0,rate=.92,voice=null,voices=[],subs=true,noVoice=false;

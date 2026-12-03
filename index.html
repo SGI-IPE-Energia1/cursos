@@ -338,7 +338,7 @@ function vMis(){
 function vCurso(){
   const c=ctx.c,y=/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/.exec(c.video||"");
   return `<div class="row"><button class="btn sec" data-a="volver">← Mis cursos</button></div><div class="card"><h2>${esc(c.titulo)}</h2>${c.desc?`<p class="mut">${esc(c.desc)}</p>`:""}
-  ${y?`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${y[1]}" allowfullscreen loading="lazy"></iframe></div>`:""}${/\.mp4(\?.*)?$/i.test(c.video||"")?`<video class="vid" controls playsinline preload="metadata" src="${esc(c.video)}"></video>`:""}${c.video?`<p><a href="${esc(c.video)}" target="_blank" rel="noopener">▶ Abrir video</a></p>`:""}
+  ${y?`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${y[1]}" allowfullscreen loading="lazy"></iframe></div>`:""}${/\.mp4(\?.*)?$/i.test(c.video||"")?`<video class="vid" controls playsinline preload="metadata" src="${esc(c.video)}"></video>`:""}${c.video?`<p><a href="${esc(c.video)}" target="_blank" rel="noopener">▶ Abrir video</a></p>`:""}${c.video?`<p><button class="btn" data-a="evaluar">Ya lo vi: ir a la evaluación →</button></p>`:""}
   ${c.contenido?`<div class="mat">${fmt(c.contenido)}</div>`:""}${(c.links||[]).length?"<p><b>Material:</b><br>"+c.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">📎 ${esc(l.t)}</a>`).join("<br>")+"</p>":""}</div>
   <div class="card"><p>Cuando termines de estudiar el material, rendí la evaluación (${c.preg.length} preguntas; se aprueba con ${c.aprob}%).</p><button class="btn big" data-a="evaluar">Comenzar evaluación →</button></div>`;
 }
