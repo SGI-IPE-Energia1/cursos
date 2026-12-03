@@ -40,6 +40,7 @@ li small{display:block;font-weight:400;font-size:.62em;color:#4b5f66}
 .bar button:hover{background:#25505b}.bar select{max-width:210px}
 #prog{flex:1 1 100%;height:6px;background:#1c3a42;border-radius:4px;overflow:hidden}#prog i{display:block;height:100%;width:0;background:#a4cc39;transition:width .4s}
 a.btn{display:inline-block;margin-top:calc(var(--u)*1);background:#a4cc39;color:#0e3b43;font-weight:800;text-decoration:none;font-size:calc(var(--u)*3);padding:calc(var(--u)*1.2) calc(var(--u)*3.6);border-radius:999px}
+body.frame{padding:0;background:#000}body.frame .bar,body.frame #msg{display:none}body.frame *{animation:none!important;transition:none!important}
 #msg{color:#ffd27a;font-size:13px;text-align:center;min-height:16px}
 </style>
 </head>
@@ -185,6 +186,11 @@ document.addEventListener("fullscreenchange",()=>{stage.classList.toggle("full",
 addEventListener("keydown",e=>{if(e.key==="ArrowRight")$("#next").click();else if(e.key==="ArrowLeft")$("#prev").click();else if(e.key===" "){e.preventDefault();$("#pp").click()}});
 addEventListener("pagehide",()=>{if("speechSynthesis" in window)speechSynthesis.cancel()});
 show(0);fit();
+/* Modo captura (#frame=diapositiva,parte): muestra un cuadro fijo, sin controles; se usa para generar el archivo de video */
+const fm=location.hash.match(/#frame=(\d+),(\d+)/);
+if(fm){document.body.classList.add("frame");$("#start").style.display="none";stage.classList.add("full");fit();show(+fm[1]);
+ slides[si].querySelectorAll("li").forEach(l=>{if(+l.dataset.p<=+fm[2])l.classList.add("show")});
+ sub.textContent=SL[si].p[+fm[2]].v;sub.classList.add("on")}
 </script>
 </body>
 </html>

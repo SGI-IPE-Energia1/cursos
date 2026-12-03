@@ -254,7 +254,7 @@ function parsePreg(t){
     return {t:ls[0].replace(/^\d+\s*[.)-]\s*/,""),o,c}});
 }
 function vCursos(){
-  return `<div class="row"><button class="btn" data-a="cursoNuevo">＋ Nuevo curso</button><button class="btn sec" data-a="cargarInduccion">Cargar módulo de inducción (EPEN)</button><button class="btn sec" data-a="cursoEjemplo">Cargar curso de ejemplo (EPP)</button></div>`+(S.cursos.length?`<div class="card tw"><table><tr><th>Curso</th><th>Preguntas</th><th>Aprueba con</th><th>Asignado a</th><th>Límite</th><th>Estado</th><th></th></tr>${S.cursos.map(c=>`<tr><td><b>${esc(c.titulo)}</b>${c.desc?"<br><small class='mut'>"+esc(c.desc)+"</small>":""}</td><td>${c.preg.length}</td><td>${c.aprob}%</td><td>${(c.asignados||[]).length?c.asignados.length+" empleado(s)":"Todos"}</td><td>${fdate(c.limite)}</td><td>${c.activo===false?'<span class="tag">Inactivo</span>':'<span class="tag ok">Activo</span>'}</td><td><button class="btn sm sec" data-a="cursoEd" data-id="${esc(c.id)}">Editar</button> <button class="btn sm danger" data-a="cursoDel" data-id="${esc(c.id)}">Borrar</button></td></tr>`).join("")}</table></div>`:empty("Todavía no hay cursos. Creá el primero con «Nuevo curso»."));
+  return `<div class="row"><button class="btn" data-a="cursoNuevo">＋ Nuevo curso</button><button class="btn sec" data-a="cargarInduccion">Cargar módulos de inducción (2)</button><button class="btn sec" data-a="cursoEjemplo">Cargar curso de ejemplo (EPP)</button></div>`+(S.cursos.length?`<div class="card tw"><table><tr><th>Curso</th><th>Preguntas</th><th>Aprueba con</th><th>Asignado a</th><th>Límite</th><th>Estado</th><th></th></tr>${S.cursos.map(c=>`<tr><td><b>${esc(c.titulo)}</b>${c.desc?"<br><small class='mut'>"+esc(c.desc)+"</small>":""}</td><td>${c.preg.length}</td><td>${c.aprob}%</td><td>${(c.asignados||[]).length?c.asignados.length+" empleado(s)":"Todos"}</td><td>${fdate(c.limite)}</td><td>${c.activo===false?'<span class="tag">Inactivo</span>':'<span class="tag ok">Activo</span>'}</td><td><button class="btn sm sec" data-a="cursoEd" data-id="${esc(c.id)}">Editar</button> <button class="btn sm danger" data-a="cursoDel" data-id="${esc(c.id)}">Borrar</button></td></tr>`).join("")}</table></div>`:empty("Todavía no hay cursos. Creá el primero con «Nuevo curso»."));
 }
 async function cursoForm(id){
   let c=id?await withAnswers(S.cursos.find(x=>x.id===id)):{id:uid(),titulo:"",desc:"",contenido:"",video:"",links:[],aprob:70,limite:"",asignados:[],activo:true,preg:[]};
@@ -442,7 +442,72 @@ preg:[
 ["Terminé de tomar una gaseosa. ¿Dónde pongo la botella?",["Al costado del camino","Debajo de la camioneta","En el recipiente de residuos que corresponde"],2],
 ["Veo un cable caído en el suelo. ¿Qué hago?",["Lo agarro con guantes para correrlo","Dejo que un compañero lo toque primero","Me alejo y aviso enseguida"],2],
 ["Una persona que no trabaja acá se acerca a la zona de trabajo. ¿Qué hago?",["La dejo pasar","Le pido que se retire y señalizo la zona","Hago como que no la veo"],1],
-["Encuentro el cerco de una instalación roto. ¿Qué hago?",["Aviso para que lo arreglen","No digo nada","Lo dejo así, seguro alguien lo ve"],0]]}
+["Encuentro el cerco de una instalación roto. ¿Qué hago?",["Aviso para que lo arreglen","No digo nada","Lo dejo así, seguro alguien lo ve"],0]]},
+{titulo:"Seguridad Pública: trabajos en la vía pública",links:[],desc:"Cómo trabajar con seguridad en la calle, la vereda y el camino para proteger a la gente que pasa.",aprob:70,
+contenido:`## ¿Para qué sirve esta capacitación?
+Para saber **cómo trabajar con seguridad en la calle**, en las veredas y en los caminos.
+Estas reglas valen cuando hacemos trabajos de **instalación, operación y mantenimiento** de instalaciones y equipos eléctricos de **alta, media y baja tensión** en la **vía pública**.
+El objetivo es uno solo: **que nadie se lastime**, ni nosotros ni la gente que pasa.
+
+## Palabras que tenés que conocer
+- **Área de trabajo:** el lugar donde estamos haciendo la obra, ya sea nueva, una ampliación o un mantenimiento.
+- **Vía pública:** todos los lugares que son de todos: calles, veredas, caminos y plazas. Incluye también lo que está **bajo tierra** y lo que está **en el aire**, como los cables.
+- **Zona urbana:** la ciudad, dividida en manzanas.
+- **Zona suburbana:** los barrios cercanos a la ciudad. También las calles que llevan a **escuelas, jardines de infantes, clubes, centros de salud** y otros lugares donde se junta mucha gente.
+- **Zona rural:** todo lo demás, el campo.
+
+## Antes de empezar a trabajar
+1. **Pedimos los permisos** a la municipalidad y a los entes que correspondan. Sin permiso no se empieza.
+2. **Ponemos señales y protecciones** alrededor del área de trabajo, para avisar y proteger a la gente que pasa.
+3. Las señales y las vallas van **dentro del área de trabajo**.
+4. Tienen que quedar **firmes**: se **calzan con cuñas** para que no se muevan.
+
+## Trabajos en la calle o el camino
+- La tierra y los escombros que sacamos se juntan **dentro del área de trabajo**.
+- **No tapamos el camino.** Tampoco las zanjas de desagüe ni las entradas a las casas y terrenos.
+- Trabajamos **sin cortar del todo el tránsito** de los vehículos.
+- En una avenida de dos sentidos, **cada sentido cuenta como una calle aparte**.
+
+## Trabajos en la vereda
+- Siempre se deja un **paso para la gente** de, como mínimo, **0,90 metros** (casi un metro).
+- Si la obra tapa **toda** la vereda, se arma un **pasaje en la calle**, pegado al cordón, también de **0,90 metros** como mínimo.
+- Ese pasaje se protege por afuera con una **valla firme**, para que los vehículos no lastimen a la gente.
+
+## Pozos y zanjas: cómo se señalizan
+- **De día:** con **indicadores de color rojo**, bien visibles.
+- **De noche:** con **balizas de luz roja, a batería**.
+- Un pozo sin señal es un **peligro**: puede caerse una persona, un chico o un vehículo.
+
+## Cuando terminamos el trabajo
+- **Retiramos toda la tierra y los escombros.**
+- **Retiramos todo el material** que usamos.
+- Dejamos el lugar **limpio y seguro**.
+
+## ¿Qué hago yo?
+- Antes de empezar, verifico que **hay permiso** para trabajar.
+- Coloco las **señales y las vallas** y las dejo **firmes**.
+- Dejo siempre un **paso seguro** para las personas.
+- **Señalizo cada pozo o zanja**, de día y de noche.
+- Mantengo la tierra y los escombros **dentro del área de trabajo**.
+- Al terminar, **retiro todo y dejo limpio**.
+- Si veo un peligro para la gente, **aviso a mi supervisor**.
+
+## Para recordar
+- **0,90 metros:** el paso mínimo para las personas.
+- **Rojo:** el color de los indicadores de día. De noche, **baliza de luz roja a batería**.
+- **No cortar del todo el tránsito.**
+- **Todo retirado y limpio** al terminar.`,
+preg:[
+["¿Qué es la «vía pública»?",["Solo las rutas nacionales","Los lugares que son de todos: calles, veredas, caminos y plazas","Solo los estacionamientos privados"],1],
+["Antes de empezar a trabajar en la calle, ¿qué hay que hacer primero?",["Pedir los permisos que correspondan","Empezar y pedir el permiso después","Esperar a que algún vecino se queje"],0],
+["¿Para qué sirven las señales y las vallas alrededor de la obra?",["Para decorar la calle","Para que no se vea el trabajo","Para avisar y proteger a la gente que pasa"],2],
+["Saqué tierra de una zanja. ¿Dónde la dejo?",["En el medio de la calle","Dentro del área de trabajo, sin tapar el camino ni las entradas de las casas","En la vereda de un vecino"],1],
+["Estamos trabajando en una calle. ¿Qué hacemos con el tránsito?",["Lo cortamos del todo para trabajar más rápido","Lo cortamos cuando pasan pocos autos","Trabajamos sin cortarlo del todo"],2],
+["Si cerramos parte de la vereda, ¿cuánto de ancho mínimo tiene que tener el paso para la gente?",["0,90 metros (casi un metro)","20 centímetros","5 metros"],0],
+["La obra tapa toda la vereda. ¿Por dónde pasa la gente?",["Por donde pueda, entre los autos","Por un pasaje en la calle, pegado al cordón y protegido con una valla firme","Por adentro de la obra"],1],
+["De día, ¿de qué color son los indicadores que marcan un pozo o una zanja?",["Verdes","Azules","Rojos"],2],
+["De noche, ¿cómo se señaliza un pozo o una zanja?",["Con balizas de luz roja, a batería","No hace falta, alcanza con la luz de la calle","Con un cartel blanco"],0],
+["Terminé el trabajo. ¿Qué hago con la tierra, los escombros y los materiales?",["Dejo un poco para seguir mañana","Los retiro todos y dejo el lugar limpio","Los dejo para que los levante otro"],1]]}
 ];
 async function cargarInduccion(){
   let n=0;
@@ -452,7 +517,7 @@ async function cargarInduccion(){
     for(let i=0;i<m.preg.length;i++)preg.push({t:m.preg[i][0],o:m.preg[i][1],h:await qh(id,i,m.preg[i][2])});
     await put("cursos",{id,titulo:m.titulo,desc:m.desc,contenido:m.contenido,video:"",links:m.links||[],aprob:m.aprob,limite:"",asignados:[],activo:true,preg});n++;
   }
-  alert(n?"Se cargó el módulo de inducción. Podés editarlo desde la lista.":"El módulo de inducción ya estaba cargado.");render();
+  alert(n?"Se cargaron "+n+" módulo(s) de inducción. Podés editarlos desde la lista.":"Los módulos de inducción ya estaban cargados.");render();
 }
 
 /* ============ Acciones ============ */
