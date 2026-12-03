@@ -31,6 +31,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .bar{height:10px;background:#e7ebf1;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
 .alert{padding:9px 12px;border-left:4px solid var(--warn);background:#fff8ec;border-radius:6px;margin-bottom:8px}.alert.crit{border-color:var(--crit);background:#fdecec}.alert.inf{border-color:var(--pri);background:#eef4fd}
 dialog{border:0;border-radius:12px;padding:20px;width:min(680px,95vw);max-height:92vh}dialog::backdrop{background:#0008}
+.mat{font-size:17px;line-height:1.55;margin:12px 0}.mat h3{margin:18px 0 4px;color:var(--pri);font-size:19px}.mat p{margin:6px 0}.mat li{margin:6px 0}
 .q{margin:16px 0}.q label.o{display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0}.q label.o input{width:auto}
 .video{position:relative;padding-bottom:56.25%;height:0;margin:10px 0}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px}
 .cert-ov{position:fixed;inset:0;background:#000a;z-index:50;overflow:auto;padding:20px;display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -177,6 +178,19 @@ function dlg(title,html,onSubmit,ok){
   d.querySelector("form").onsubmit=async e=>{e.preventDefault();if(!onSubmit)return;ctx.busy=true;try{const r=await onSubmit(new FormData(e.target),e.target);if(r!==false)d.close()}finally{ctx.busy=false}render()};
   d.showModal();
 }
+/* Material con formato simple: "## título", "- viñeta", "1. paso" y **negrita** (todo el texto se escapa antes) */
+function fmt(t){
+  const out=[];let list=null;const close=()=>{if(list){out.push("</"+list+">");list=null}};
+  const b=s=>s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+  for(const raw of esc(t).split("\n")){const l=raw.trim();let m;
+    if(!l){close();continue}
+    if(m=l.match(/^## (.+)/)){close();out.push("<h3>"+b(m[1])+"</h3>")}
+    else if(m=l.match(/^- (.+)/)){if(list!=="ul"){close();out.push("<ul>");list="ul"}out.push("<li>"+b(m[1])+"</li>")}
+    else if(m=l.match(/^\d+\. (.+)/)){if(list!=="ol"){close();out.push("<ol>");list="ol"}out.push("<li>"+b(m[1])+"</li>")}
+    else{close();out.push("<p>"+b(l)+"</p>")}
+  }
+  close();return out.join("");
+}
 const kpi=(v,l)=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
 const empty=t=>`<div class="card mut" style="text-align:center">${t}</div>`;
 function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+text],{type:type||"text/csv;charset=utf-8"}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
@@ -240,14 +254,14 @@ function parsePreg(t){
     return {t:ls[0].replace(/^\d+\s*[.)-]\s*/,""),o,c}});
 }
 function vCursos(){
-  return `<div class="row"><button class="btn" data-a="cursoNuevo">＋ Nuevo curso</button><button class="btn sec" data-a="cursoEjemplo">Cargar curso de ejemplo (EPP)</button></div>`+(S.cursos.length?`<div class="card tw"><table><tr><th>Curso</th><th>Preguntas</th><th>Aprueba con</th><th>Asignado a</th><th>Límite</th><th>Estado</th><th></th></tr>${S.cursos.map(c=>`<tr><td><b>${esc(c.titulo)}</b>${c.desc?"<br><small class='mut'>"+esc(c.desc)+"</small>":""}</td><td>${c.preg.length}</td><td>${c.aprob}%</td><td>${(c.asignados||[]).length?c.asignados.length+" empleado(s)":"Todos"}</td><td>${fdate(c.limite)}</td><td>${c.activo===false?'<span class="tag">Inactivo</span>':'<span class="tag ok">Activo</span>'}</td><td><button class="btn sm sec" data-a="cursoEd" data-id="${esc(c.id)}">Editar</button> <button class="btn sm danger" data-a="cursoDel" data-id="${esc(c.id)}">Borrar</button></td></tr>`).join("")}</table></div>`:empty("Todavía no hay cursos. Creá el primero con «Nuevo curso»."));
+  return `<div class="row"><button class="btn" data-a="cursoNuevo">＋ Nuevo curso</button><button class="btn sec" data-a="cargarInduccion">Cargar módulos de inducción (3)</button><button class="btn sec" data-a="cursoEjemplo">Cargar curso de ejemplo (EPP)</button></div>`+(S.cursos.length?`<div class="card tw"><table><tr><th>Curso</th><th>Preguntas</th><th>Aprueba con</th><th>Asignado a</th><th>Límite</th><th>Estado</th><th></th></tr>${S.cursos.map(c=>`<tr><td><b>${esc(c.titulo)}</b>${c.desc?"<br><small class='mut'>"+esc(c.desc)+"</small>":""}</td><td>${c.preg.length}</td><td>${c.aprob}%</td><td>${(c.asignados||[]).length?c.asignados.length+" empleado(s)":"Todos"}</td><td>${fdate(c.limite)}</td><td>${c.activo===false?'<span class="tag">Inactivo</span>':'<span class="tag ok">Activo</span>'}</td><td><button class="btn sm sec" data-a="cursoEd" data-id="${esc(c.id)}">Editar</button> <button class="btn sm danger" data-a="cursoDel" data-id="${esc(c.id)}">Borrar</button></td></tr>`).join("")}</table></div>`:empty("Todavía no hay cursos. Creá el primero con «Nuevo curso»."));
 }
 async function cursoForm(id){
   let c=id?await withAnswers(S.cursos.find(x=>x.id===id)):{id:uid(),titulo:"",desc:"",contenido:"",video:"",links:[],aprob:70,limite:"",asignados:[],activo:true,preg:[]};
   const es=S.users.filter(u=>u.role==="empleado"&&u.activo!==false);
   dlg(id?"Editar curso":"Nuevo curso",`<label>Título *</label><input name="titulo" value="${esc(c.titulo)}" required>
   <label>Descripción breve</label><input name="desc" value="${esc(c.desc)}">
-  <label>Material del curso (texto que lee el empleado)</label><textarea name="contenido" rows="7">${esc(c.contenido)}</textarea>
+  <label>Material del curso (texto que lee el empleado). Formato: «## Título», «- viñeta», «1. paso» y **negrita**</label><textarea name="contenido" rows="7">${esc(c.contenido)}</textarea>
   <label>Enlace a video (YouTube u otro, opcional)</label><input name="video" value="${esc(c.video)}" placeholder="https://…">
   <label>Otros enlaces (PDF, presentación en Drive…): uno por línea, «Título | https://…»</label><textarea name="links" rows="3">${esc((c.links||[]).map(l=>l.t+" | "+l.url).join("\n"))}</textarea>
   <div class="row"><div class="grow"><label>Puntaje mínimo para aprobar (%)</label><input name="aprob" type="number" min="1" max="100" value="${c.aprob}" required></div><div class="grow"><label>Fecha límite (opcional)</label><input name="limite" type="date" value="${esc(c.limite)}"></div><div class="grow"><label>Estado</label><select name="activo"><option value="1" ${c.activo!==false?"selected":""}>Activo</option><option value="0" ${c.activo===false?"selected":""}>Inactivo (oculto)</option></select></div></div>
@@ -324,7 +338,7 @@ function vCurso(){
   const c=ctx.c,y=/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/.exec(c.video||"");
   return `<div class="row"><button class="btn sec" data-a="volver">← Mis cursos</button></div><div class="card"><h2>${esc(c.titulo)}</h2>${c.desc?`<p class="mut">${esc(c.desc)}</p>`:""}
   ${y?`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${y[1]}" allowfullscreen loading="lazy"></iframe></div>`:""}${c.video?`<p><a href="${esc(c.video)}" target="_blank" rel="noopener">▶ Abrir video</a></p>`:""}
-  ${c.contenido?`<div style="white-space:pre-wrap;margin:12px 0">${esc(c.contenido)}</div>`:""}${(c.links||[]).length?"<p><b>Material:</b><br>"+c.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">📎 ${esc(l.t)}</a>`).join("<br>")+"</p>":""}</div>
+  ${c.contenido?`<div class="mat">${fmt(c.contenido)}</div>`:""}${(c.links||[]).length?"<p><b>Material:</b><br>"+c.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">📎 ${esc(l.t)}</a>`).join("<br>")+"</p>":""}</div>
   <div class="card"><p>Cuando termines de estudiar el material, rendí la evaluación (${c.preg.length} preguntas; se aprueba con ${c.aprob}%).</p><button class="btn big" data-a="evaluar">Comenzar evaluación →</button></div>`;
 }
 function vEval(){
@@ -356,11 +370,122 @@ function cert(rid){
   document.body.appendChild(ov);ov.querySelector("[data-p]").onclick=()=>window.print();ov.querySelector("[data-c]").onclick=()=>ov.remove();
 }
 
+/* ============ Módulos de inducción (se cargan con un botón; después se pueden editar) ============ */
+const INDUCCION=[
+{titulo:"Inducción 1: Política Ambiental",desc:"Cómo cuidamos el medio ambiente en el trabajo.",aprob:80,
+contenido:`## ¿Qué es la Política Ambiental?
+Es el **compromiso de EPEN** (Ente Provincial de Energía del Neuquén) de cuidar el medio ambiente mientras transporta energía eléctrica.
+Nos alcanza a **todos**: al personal propio y al contratado.
+
+## ¿Qué es el medio ambiente?
+Es todo lo que nos rodea: el **suelo, el agua, el aire, las plantas y los animales**.
+Si lo cuidamos hoy, lo van a poder disfrutar también nuestros hijos.
+
+## Los 9 compromisos, en palabras simples
+1. **Cumplir las leyes** y las normas ambientales.
+2. **Usar bien los recursos:** no desperdiciar agua, combustible, energía ni materiales.
+3. **Generar menos residuos.** Tirarlos donde corresponde y, cuando se puede, reciclar o volver a usar.
+4. **Evitar daños al ambiente** con nuestro trabajo.
+5. **Ponernos metas** para mejorar siempre y evitar la contaminación.
+6. **Controlar** si cumplimos esas metas, con revisiones internas y externas.
+7. **Capacitar** al personal propio y contratado.
+8. **Elegir proveedores** que también cuiden el ambiente.
+9. **Dar a conocer** esta política al personal, a los clientes, a los proveedores y al público.
+
+## ¿Qué hago yo en mi trabajo?
+- **Separo los residuos:** cada uno en su recipiente.
+- **No tiro** basura, aceite, combustible ni pintura al suelo ni al agua.
+- Si hay un **derrame** de aceite o combustible, **aviso enseguida** a mi supervisor. No lo tapo con tierra.
+- **Apago** los motores y las luces cuando no los uso.
+- Al terminar, dejo el **lugar limpio**.
+- Si veo algo que **contamina**, lo aviso.`,
+preg:[
+["¿Qué quiere decir «cuidar el medio ambiente»?",["Cuidar el suelo, el agua, el aire y los animales","Cuidar solamente las máquinas","Cuidar solamente los edificios"],0],
+["Se derramó aceite en el suelo. ¿Qué hago?",["Lo tapo con tierra y sigo trabajando","Aviso enseguida a mi supervisor","Espero a que se seque solo"],1],
+["Terminé de tomar una gaseosa. ¿Dónde pongo la botella?",["Al costado del camino","Debajo de la camioneta","En el recipiente de residuos que corresponde"],2],
+["¿A quién alcanza la Política Ambiental?",["Solo a los jefes","Solo al personal de EPEN","A todos: personal propio y contratado"],2],
+["Voy a dejar de usar un vehículo o una máquina un buen rato. ¿Qué hago?",["La dejo prendida para después","La apago, así no gasto ni contamino de más","La dejo prendida pero más despacio"],1]]},
+{titulo:"Inducción 2: Política de Calidad",desc:"Qué es trabajar con calidad y por qué es importante.",aprob:80,
+contenido:`## ¿Qué es la Política de Calidad?
+Es el compromiso de EPEN de dar un **buen servicio** de transporte de energía eléctrica en la región del Comahue (Subsistema Neuquén).
+Lo hace a través de su Unidad Distro Neuquén y con un **Sistema de Gestión de la Calidad** basado en la norma internacional **ISO 9001**.
+
+## ¿Qué es la calidad en mi trabajo?
+Es **hacer las cosas bien, siguiendo los procedimientos**, para que el servicio no se corte y nadie salga perjudicado.
+
+## Palabras que vas a escuchar
+- **ENRE:** el ente nacional que controla el servicio eléctrico.
+- **MEM:** el Mercado Eléctrico Mayorista, del que EPEN forma parte junto con otras empresas.
+- **Mejora continua:** hacer cada vez mejor lo que hacemos.
+
+## Los compromisos de calidad
+1. Dar un **servicio continuo**, cumpliendo las reglas de la actividad.
+2. Lograr que los **organismos de control** estén conformes, con un sistema de calidad que mejora siempre.
+3. **Revisar cada tanto** nuestros objetivos de calidad.
+4. **Controlar** que se cumplan, con revisiones internas y externas.
+5. **Desarrollar las capacidades del personal** para mejorar los procesos.
+6. Pedir a **proveedores y contratistas** que también cumplan con la calidad.
+7. **Dar a conocer** esta política a todos.
+8. Trabajar en **solidaridad** con los demás agentes del MEM.
+
+## ¿Qué hago yo en mi trabajo?
+- **Sigo los procedimientos** y las instrucciones de trabajo.
+- **Completo los registros** que me piden, con letra clara y datos reales.
+- Si algo **no se hizo como corresponde**, lo aviso a mi supervisor.
+- **Pregunto** cuando no entiendo una tarea.
+- **Cuido las herramientas y los equipos.**`,
+preg:[
+["¿Qué hace EPEN?",["Fabrica vehículos","Transporta energía eléctrica","Vende alimentos"],1],
+["¿Qué es la calidad en el trabajo?",["Hacer las cosas bien, siguiendo los procedimientos","Hacerlas lo más rápido posible, aunque salgan mal","Hacerlas cada uno a su manera"],0],
+["Veo que una tarea no se hizo como indica el procedimiento. ¿Qué hago?",["Me quedo callado, no es asunto mío","Aviso a mi supervisor","La arreglo a mi manera sin decir nada"],1],
+["¿Por qué es importante que el servicio de energía no se corte?",["Porque las personas y las empresas necesitan luz todos los días","Porque no es importante","Solo porque lo piden los jefes"],0],
+["¿Qué se les pide a los proveedores y contratistas?",["Que trabajen sin ningún control","Nada en particular","Que también cumplan con los requisitos de calidad"],2]]},
+{titulo:"Inducción 3: Política de Seguridad Pública",desc:"Cómo cuidamos a las personas que no trabajan con nosotros.",aprob:80,
+contenido:`## ¿Qué es la Seguridad Pública?
+Es cuidar que **nuestro trabajo y nuestras instalaciones no lastimen a otras personas**: vecinos, chicos, gente que pasa por el lugar.
+Las líneas, las torres y las estaciones eléctricas son **peligrosas** para quien no sabe cómo trabajar con ellas.
+
+## El compromiso de EPEN
+EPEN se compromete a transportar energía eléctrica **respetando a la sociedad** y **reduciendo los riesgos** que puede generar el servicio.
+
+## Los 6 principios, en palabras simples
+1. **Cumplir las leyes** municipales, provinciales y nacionales de seguridad pública.
+2. **Reducir los riesgos** de nuestras actividades, instalaciones y proyectos.
+3. **Revisar cada tanto** los objetivos de seguridad pública para mejorar y prevenir riesgos.
+4. **Controlar** que se cumplan, con revisiones internas y externas.
+5. **Capacitar** al personal para que sepa qué le toca hacer.
+6. **Dar a conocer** esta política al personal, a los clientes, a los proveedores, a los contratistas y al público.
+
+## ¿Qué hago yo en mi trabajo?
+- **Señalizo y cierro** la zona de trabajo para que no entre gente de afuera.
+- Si alguien se acerca, **le pido que se retire** con buenos modos.
+- Dejo los **portones y las puertas** de las instalaciones bien cerrados.
+- **Nunca toco un cable caído.** Me alejo, no dejo que nadie se acerque y **aviso enseguida**.
+- **No subo** a una torre ni entro a una instalación sin autorización.
+- Si veo un **cerco roto**, un cartel caído o algo dañado, lo **aviso**.`,
+preg:[
+["¿Qué es la seguridad pública?",["Cuidar que nuestro trabajo no lastime a personas de afuera, como vecinos y gente que pasa","Cuidar solamente al personal","Cuidar solamente las herramientas"],0],
+["Veo un cable caído en el suelo. ¿Qué hago?",["Lo agarro con guantes para correrlo","Dejo que un compañero lo toque primero","Me alejo y aviso enseguida"],2],
+["Una persona que no trabaja acá se acerca a la zona de trabajo. ¿Qué hago?",["La dejo pasar","Le pido que se retire y señalizo la zona","Hago como que no la veo"],1],
+["Encuentro el cerco de una instalación roto. ¿Qué hago?",["Aviso para que lo arreglen","No digo nada","Lo dejo así, seguro alguien lo ve"],0],
+["¿A quién se le comunica esta política?",["Solo a los gerentes","Solo al personal nuevo","A todos: personal, clientes, proveedores, contratistas y público"],2]]}
+];
+async function cargarInduccion(){
+  let n=0;
+  for(const m of INDUCCION){
+    if(S.cursos.some(c=>c.titulo===m.titulo))continue;
+    const id=uid(),preg=[];
+    for(let i=0;i<m.preg.length;i++)preg.push({t:m.preg[i][0],o:m.preg[i][1],h:await qh(id,i,m.preg[i][2])});
+    await put("cursos",{id,titulo:m.titulo,desc:m.desc,contenido:m.contenido,video:"",links:[],aprob:m.aprob,limite:"",asignados:[],activo:true,preg});n++;
+  }
+  alert(n?"Se cargaron "+n+" módulo(s) de inducción. Podés editarlos desde la lista.":"Los módulos de inducción ya estaban cargados.");render();
+}
+
 /* ============ Acciones ============ */
 const A={
   logout,close:()=>$("#dlg").close(),nav(id){view=id;ctx={};render();window.scrollTo(0,0)},goPend(){view="pend";render()},
   avisar:id=>avisar(id),copiar(){navigator.clipboard.writeText(ctx.msg).then(()=>alert("Mensaje copiado. Pegalo en WhatsApp o donde quieras."))},
-  cursoNuevo:()=>cursoForm(),cursoEd:id=>cursoForm(id),
+  cursoNuevo:()=>cursoForm(),cursoEd:id=>cursoForm(id),cargarInduccion,
   async cursoEjemplo(){
     const id=uid(),Q=[["¿Cuándo es obligatorio el arnés de seguridad?",["Siempre, en cualquier tarea","En trabajos a más de 2 metros de altura","Solo si lo pide el cliente"],1],
       ["¿Qué hacés si tu casco está agrietado?",["Lo uso igual hasta terminar la tarea","Lo arreglo con cinta","No lo uso, aviso al supervisor y pido el reemplazo"],2],
