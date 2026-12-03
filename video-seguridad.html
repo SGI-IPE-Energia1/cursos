@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video: Seguridad Pública, trabajos en la vía pública</title>
+<style>
+:root{--ink:#16262c;--bg:#0b1d22}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,Segoe UI,Roboto,Calibri,Arial,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:8px;gap:8px}
+#stage{position:relative;width:min(100%,calc((100vh - 130px) * 16 / 9));aspect-ratio:16/9;background:#f3f8f9;border-radius:12px;overflow:hidden;--u:10px}
+#stage.full{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0}
+.dense{gap:calc(var(--u)*1)}.dense li{font-size:calc(var(--u)*2.7);gap:calc(var(--u)*1.4)}.dense li .ic{width:calc(var(--u)*4.6);height:calc(var(--u)*4.6);font-size:calc(var(--u)*2.4)}
+.slide{position:absolute;inset:0;padding:calc(var(--u)*3) calc(var(--u)*6) calc(var(--u)*7);display:none;flex-direction:column;justify-content:center;gap:calc(var(--u)*1.6);animation:in .5s ease}
+.slide.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(calc(var(--u)*1.2))}to{opacity:1;transform:none}}
+.tag{align-self:flex-start;background:var(--c);color:#fff;font-weight:700;font-size:calc(var(--u)*2.2);padding:calc(var(--u)*.5) calc(var(--u)*1.6);border-radius:999px}
+h2{margin:0;font-size:calc(var(--u)*5.4);line-height:1.1;color:var(--c)}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(var(--u)*1.5)}
+li{display:flex;align-items:center;gap:calc(var(--u)*1.8);font-size:calc(var(--u)*3.3);line-height:1.2;font-weight:600;opacity:0;transform:translateY(calc(var(--u)*1));transition:.5s}
+li.show{opacity:1;transform:none}
+li .ic{flex:none;width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*3.2)}
+li small{display:block;font-weight:400;font-size:.62em;color:#4b5f66}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*2)}
+.grid li{flex-direction:column;text-align:center;background:#fff;border-radius:calc(var(--u)*1.5);padding:calc(var(--u)*2.4) calc(var(--u)*1.2);box-shadow:0 2px 10px #0002;font-size:calc(var(--u)*2.9)}
+.grid li .ic{width:calc(var(--u)*8);height:calc(var(--u)*8);font-size:calc(var(--u)*4.4)}
+.dark{background:#0e3b43;color:#fff}.dark h2{color:#fff}.dark .tag{background:#a4cc39;color:#0e3b43}
+.dark li{color:#fff}.dark li .ic{background:#a4cc39;color:#0e3b43}
+.alert{background:#b3261e;color:#fff;text-align:center;align-items:center}.alert h2{color:#fff}
+.alert li{justify-content:center;font-size:calc(var(--u)*5.4);font-weight:800}.alert .tag{background:#fff;color:#b3261e;align-self:center}
+.logo{position:absolute;top:calc(var(--u)*2);right:calc(var(--u)*2.4);width:calc(var(--u)*13);height:calc(var(--u)*9.2);background:#fff url(logo-ipe.jpg) center 50%/cover;border-radius:calc(var(--u)*1.2);box-shadow:0 1px 6px #0003}
+#sub{position:absolute;left:0;right:0;bottom:0;padding:calc(var(--u)*1.1) calc(var(--u)*3);background:#000b;color:#fff;font-size:calc(var(--u)*2.3);text-align:center;min-height:calc(var(--u)*5);display:none}
+#sub.on{display:block}
+#start{position:absolute;inset:0;background:#0e3b43f2;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2);text-align:center;padding:calc(var(--u)*4);z-index:5}
+#start h1{margin:0;font-size:calc(var(--u)*4.6)}#start p{margin:0;font-size:calc(var(--u)*2.6);max-width:80%}
+#start button{font-size:calc(var(--u)*3.2);padding:calc(var(--u)*1.2) calc(var(--u)*4);border:0;border-radius:999px;background:#a4cc39;color:#0e3b43;font-weight:800;cursor:pointer}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;width:min(100%,900px);color:#cfe0e4;font-size:14px}
+.bar button,.bar select{background:#1c3a42;color:#fff;border:1px solid #2f5560;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+.bar button:hover{background:#25505b}.bar select{max-width:210px}
+#prog{flex:1 1 100%;height:6px;background:#1c3a42;border-radius:4px;overflow:hidden}#prog i{display:block;height:100%;width:0;background:#a4cc39;transition:width .4s}
+a.btn{display:inline-block;margin-top:calc(var(--u)*1);background:#a4cc39;color:#0e3b43;font-weight:800;text-decoration:none;font-size:calc(var(--u)*3);padding:calc(var(--u)*1.2) calc(var(--u)*3.6);border-radius:999px}
+body.frame{padding:0;background:#000}body.frame .bar,body.frame #msg,body.frame a.btn{display:none}body.frame *{animation:none!important;transition:none!important}
+#msg{color:#ffd27a;font-size:13px;text-align:center;min-height:16px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="logo"></div>
+  <div id="slides"></div>
+  <div id="sub"></div>
+  <div id="start"><h1>Seguridad Pública: trabajos en la vía pública</h1><p>Video de inducción con voz. Subí el volumen y tocá el botón para empezar. Dura unos 6 minutos.</p><button id="go">▶ Empezar</button></div>
+</div>
+<div class="bar">
+  <button id="prev" title="Anterior">⏮</button><button id="pp" title="Pausa / continuar">⏸ Pausa</button><button id="next" title="Siguiente">⏭</button>
+  <select id="rate" title="Velocidad de la voz"><option value="0.8">Voz lenta</option><option value="0.92" selected>Voz normal</option><option value="1.1">Voz rápida</option></select>
+  <button id="cc" title="Subtítulos">💬 Subtítulos</button><select id="voz" title="Voz"></select><button id="fs" title="Pantalla completa">⛶</button>
+  <div id="prog"><i></i></div>
+</div>
+<div id="msg"></div>
+<script>
+"use strict";
+/* Cada diapositiva: tag, titulo, color, tipo (dark|alert|grid) y partes: v = lo que dice la voz, t = texto en pantalla, i = ícono */
+const SL=[
+{k:"dark",c:"#0e3b43",tag:"Inducción",h:"Seguridad Pública: trabajos en la vía pública",p:[
+ {v:"Hola, te damos la bienvenida. En este video vamos a aprender cómo trabajar con seguridad en la calle, en la vereda y en el camino, para proteger a la gente que pasa."},
+ {v:"Estas reglas valen cuando hacemos trabajos de instalación, operación y mantenimiento de instalaciones y equipos eléctricos, de alta, media y baja tensión, en la vía pública."},
+ {v:"Al final del video vas a rendir una evaluación sencilla."}]},
+{c:"#c8501e",tag:"Para empezar",h:"¿Para qué sirve?",p:[
+ {i:"🚧",t:"Para trabajar con seguridad en la calle, la vereda y el camino",v:"Esta capacitación sirve para trabajar con seguridad en la calle, en las veredas y en los caminos."},
+ {i:"⚡",t:"Instalaciones eléctricas de alta, media y baja tensión",v:"Hablamos de instalaciones y equipos eléctricos de alta, media y baja tensión."},
+ {i:"🛡",t:"El objetivo: que nadie se lastime",v:"Y el objetivo es uno solo: que nadie se lastime. Ni nosotros, ni la gente que pasa."}]},
+{c:"#c8501e",tag:"Palabras que tenés que conocer",h:"Área de trabajo y vía pública",p:[
+ {i:"🏗",t:"Área de trabajo: el lugar donde hacemos la obra",v:"El área de trabajo es el lugar donde estamos haciendo la obra, ya sea una obra nueva, una ampliación o un mantenimiento."},
+ {i:"🛣",t:"Vía pública: calles, veredas, caminos y plazas",v:"La vía pública son todos los lugares que son de todos: las calles, las veredas, los caminos y las plazas."},
+ {i:"⚡",t:"Incluye lo que está bajo tierra y en el aire, como los cables",v:"Incluye también lo que está bajo tierra, y lo que está en el aire, como los cables."}]},
+{c:"#c8501e",tag:"Palabras que tenés que conocer",h:"Las zonas",p:[
+ {i:"🏙",t:"Zona urbana: la ciudad, dividida en manzanas",v:"La zona urbana es la ciudad, dividida en manzanas."},
+ {i:"🏘",t:"Zona suburbana: barrios cercanos y calles que llevan a escuelas, jardines, clubes y centros de salud",v:"La zona suburbana son los barrios cercanos a la ciudad. También las calles que llevan a escuelas, jardines de infantes, clubes, centros de salud y otros lugares donde se junta mucha gente."},
+ {i:"🌾",t:"Zona rural: todo lo demás, el campo",v:"Y la zona rural es todo lo demás: el campo."}]},
+{c:"#c8501e",tag:"Antes de empezar",h:"Antes de trabajar",p:[
+ {i:"1",t:"Pedimos los permisos a la municipalidad y a los entes que correspondan",v:"Primero: pedimos los permisos a la municipalidad y a los entes que correspondan. Sin permiso, no se empieza."},
+ {i:"2",t:"Ponemos señales y protecciones alrededor del área de trabajo",v:"Segundo: ponemos señales y protecciones alrededor del área de trabajo, para avisar y proteger a la gente que pasa."},
+ {i:"3",t:"Van dentro del área de trabajo",v:"Tercero: las señales y las vallas van dentro del área de trabajo."},
+ {i:"4",t:"Tienen que quedar firmes: se calzan con cuñas",v:"Y cuarto: tienen que quedar firmes. Se calzan con cuñas, para que no se muevan."}]},
+{c:"#c8501e",tag:"Trabajos en la calle o el camino",h:"Tierra y escombros",p:[
+ {i:"⛏",t:"La tierra y los escombros se juntan dentro del área de trabajo",v:"La tierra y los escombros que sacamos se juntan dentro del área de trabajo."},
+ {i:"🚫",t:"No tapamos el camino, ni las zanjas de desagüe, ni las entradas a las casas",v:"No tapamos el camino. Tampoco las zanjas de desagüe, ni las entradas a las casas y a los terrenos."},
+ {i:"🚗",t:"Trabajamos sin cortar del todo el tránsito",v:"Trabajamos sin cortar del todo el tránsito de los vehículos."},
+ {i:"↔",t:"En una avenida de dos sentidos, cada sentido cuenta como una calle aparte",v:"En una avenida de dos sentidos, cada sentido cuenta como una calle aparte."}]},
+{c:"#c8501e",tag:"Trabajos en la vereda",h:"Siempre un paso para la gente",p:[
+ {i:"🚶",t:"Se deja un paso para las personas de 0,90 metros como mínimo",v:"En la vereda, siempre se deja un paso para la gente. Como mínimo, de cero coma noventa metros, que es casi un metro."},
+ {i:"🚧",t:"Si la obra tapa toda la vereda: pasaje en la calle, pegado al cordón, de 0,90 m",v:"Si la obra tapa toda la vereda, se arma un pasaje en la calle, pegado al cordón. También de cero coma noventa metros como mínimo."},
+ {i:"🛑",t:"Protegido por afuera con una valla firme",v:"Ese pasaje se protege por afuera con una valla firme, para que los vehículos no lastimen a la gente."}]},
+{k:"alert",c:"#b3261e",tag:"¡Muy importante!",h:"Pozos y zanjas",p:[
+ {v:"Muy importante. Todo pozo o zanja en la calle o en el camino tiene que estar señalizado."},
+ {i:"☀",t:"DE DÍA: INDICADORES ROJOS",v:"De día, con indicadores de color rojo, bien visibles."},
+ {i:"🌙",t:"DE NOCHE: BALIZAS DE LUZ ROJA, A BATERÍA",v:"De noche, con balizas de luz roja, a batería."},
+ {v:"Un pozo sin señal es un peligro: puede caerse una persona, un chico o un vehículo."}]},
+{c:"#c8501e",tag:"Cuando terminamos",h:"Dejar todo limpio y seguro",p:[
+ {i:"🧹",t:"Retiramos toda la tierra y los escombros",v:"Cuando terminamos el trabajo, retiramos toda la tierra y todos los escombros."},
+ {i:"🧰",t:"Retiramos todo el material que usamos",v:"Retiramos también todo el material que usamos."},
+ {i:"✅",t:"Dejamos el lugar limpio y seguro",v:"Y dejamos el lugar limpio y seguro."}]},
+{c:"#c8501e",tag:"¿Qué hago yo?",h:"Lo que me toca hacer",p:[
+ {i:"📄",t:"Verifico que hay permiso para trabajar",v:"Antes de empezar, verifico que hay permiso para trabajar."},
+ {i:"🚧",t:"Coloco las señales y las vallas, y las dejo firmes",v:"Coloco las señales y las vallas, y las dejo firmes."},
+ {i:"🚶",t:"Dejo siempre un paso seguro para las personas",v:"Dejo siempre un paso seguro para las personas."},
+ {i:"🔴",t:"Señalizo cada pozo o zanja, de día y de noche",v:"Señalizo cada pozo o zanja, de día y de noche."},
+ {i:"⛏",t:"Tierra y escombros dentro del área de trabajo",v:"Mantengo la tierra y los escombros dentro del área de trabajo."},
+ {i:"🧹",t:"Al terminar, retiro todo y dejo limpio",v:"Al terminar, retiro todo y dejo limpio."},
+ {i:"📞",t:"Si veo un peligro para la gente, aviso a mi supervisor",v:"Y si veo un peligro para la gente, aviso a mi supervisor."}]},
+{c:"#c8501e",grid:1,tag:"Para recordar",h:"Lo que tenés que llevarte",p:[
+ {i:"🚶",t:"Paso mínimo para la gente: 0,90 metros",v:"El paso mínimo para la gente es de cero coma noventa metros."},
+ {i:"🔴",t:"De día, indicadores rojos. De noche, baliza de luz roja",v:"De día, indicadores rojos. De noche, balizas de luz roja, a batería."},
+ {i:"🧹",t:"Al terminar, todo retirado y limpio",v:"Y al terminar, todo retirado y limpio."},
+ {v:"Y recordá: nunca se corta del todo el tránsito."}]},
+{k:"dark",c:"#0e3b43",tag:"Final",h:"Ahora, la evaluación",end:1,p:[
+ {v:"Terminamos el video. Ahora te toca rendir la evaluación."},
+ {i:"👆",t:"Volvé a la pantalla del curso y tocá «Comenzar evaluación»",v:"Volvé a la pantalla del curso y tocá el botón que dice: Comenzar evaluación."},
+ {i:"📝",t:"Son 10 preguntas, con 3 opciones cada una",v:"Son diez preguntas, con tres opciones cada una."},
+ {i:"✔",t:"Se aprueba con 7 respuestas correctas",v:"Se aprueba con siete respuestas correctas, y si no te sale, podés volver a intentarlo."},
+ {v:"Mucha suerte."}]}
+];
+const $=s=>document.querySelector(s),stage=$("#stage"),box=$("#slides"),sub=$("#sub");
+let si=0,pi=0,playing=false,tok=0,rate=.92,voice=null,voices=[],subs=true,noVoice=false;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function fit(){stage.style.setProperty("--u",(stage.clientWidth/100)+"px")}
+addEventListener("resize",fit);new ResizeObserver(fit).observe(stage);
+/* dibujo de diapositivas */
+box.innerHTML=SL.map((s,n)=>{const items=s.p.filter(x=>x.t);
+ return `<section class="slide ${s.k||""}" data-n="${n}" style="--c:${s.c}"><span class="tag">${esc(s.tag)}</span><h2>${esc(s.h)}</h2>
+ <ul class="${s.grid?"grid":items.length>=5?"dense":""}">${items.map(x=>`<li data-p="${s.p.indexOf(x)}"><span class="ic">${x.i}</span><span>${esc(x.t)}</span></li>`).join("")}</ul>
+ ${s.end?'<a class="btn" href="./">Ir a la evaluación →</a>':""}</section>`}).join("");
+const slides=[...box.children];
+function show(n){si=Math.max(0,Math.min(SL.length-1,n));pi=0;slides.forEach((e,k)=>{e.classList.toggle("on",k===si);e.querySelectorAll("li").forEach(l=>l.classList.remove("show"))});
+ $("#prog i").style.width=((si+1)/SL.length*100)+"%";sub.textContent=""}
+/* voz */
+function loadVoices(){voices=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));
+ const score=v=>(/natural|online/i.test(v.name)?10:0)+(/es[-_]AR/i.test(v.lang)?5:/es[-_]US/i.test(v.lang)?4:/es[-_]MX/i.test(v.lang)?3:/es[-_]419/i.test(v.lang)?3:0)+(/google|microsoft|apple|monica|paulina|sabina|elena|helena|jorge/i.test(v.name)?1:0);
+ voices.sort((a,b)=>score(b)-score(a));
+ $("#voz").innerHTML=voices.map((v,k)=>`<option value="${k}">${esc(v.name.replace(/Microsoft |Google /,""))} (${v.lang})</option>`).join("")||'<option>Sin voz</option>';
+ voice=voices[0]||null;noVoice=!voice;
+ $("#msg").textContent=noVoice?"Este dispositivo no tiene voz en español: el video sigue con subtítulos, sin sonido.":""}
+if("speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}else{noVoice=true;$("#msg").textContent="Este navegador no tiene voz: el video sigue con subtítulos, sin sonido."}
+$("#voz").onchange=e=>{voice=voices[+e.target.value]||voice;if(playing)restart()};
+$("#rate").onchange=e=>{rate=+e.target.value;if(playing)restart()};
+function speak(t,my){return new Promise(res=>{
+ const est=Math.max(1800,t.length*(noVoice?75:62)/(noVoice?1:rate)); let done=false;const end=()=>{if(!done){done=true;clearTimeout(w);res()}};
+ const w=setTimeout(end,noVoice?est:est*2.2+2500);
+ if(noVoice){return}
+ const u=new SpeechSynthesisUtterance(t);u.lang=voice.lang;u.voice=voice;u.rate=rate;u.onend=end;u.onerror=end;speechSynthesis.speak(u)})}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function run(){const my=++tok;playing=true;$("#pp").textContent="⏸ Pausa";
+ while(my===tok&&si<SL.length){const s=SL[si];
+  while(my===tok&&pi<s.p.length){const part=s.p[pi];
+   const li=slides[si].querySelector(`li[data-p="${pi}"]`);if(li)li.classList.add("show");
+   sub.textContent=part.v;sub.classList.toggle("on",subs);
+   await speak(part.v,my);if(my!==tok)return;await wait(450);if(my!==tok)return;pi++}
+  if(si>=SL.length-1){playing=false;$("#pp").textContent="↻ Ver de nuevo";return}
+  await wait(900);if(my!==tok)return;show(si+1)}}
+function stop(){tok++;playing=false;if("speechSynthesis" in window)speechSynthesis.cancel();$("#pp").textContent="▶ Continuar"}
+function restart(){stop();run()}
+$("#go").onclick=()=>{$("#start").style.display="none";show(0);run()};
+$("#pp").onclick=()=>{if($("#pp").textContent.includes("de nuevo")){show(0);run();return}playing?stop():run()};
+$("#next").onclick=()=>{const was=playing;stop();show(si+1);if(was)run()};
+$("#prev").onclick=()=>{const was=playing;stop();show(si-1);if(was)run()};
+$("#cc").onclick=()=>{subs=!subs;sub.classList.toggle("on",subs&&sub.textContent!=="")};
+$("#fs").onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else stage.requestFullscreen&&stage.requestFullscreen()};
+document.addEventListener("fullscreenchange",()=>{stage.classList.toggle("full",!!document.fullscreenElement);fit()});
+addEventListener("keydown",e=>{if(e.key==="ArrowRight")$("#next").click();else if(e.key==="ArrowLeft")$("#prev").click();else if(e.key===" "){e.preventDefault();$("#pp").click()}});
+addEventListener("pagehide",()=>{if("speechSynthesis" in window)speechSynthesis.cancel()});
+show(0);fit();
+/* Modo captura (#frame=diapositiva,parte): muestra un cuadro fijo, sin controles; se usa para generar el archivo de video */
+const fm=location.hash.match(/#frame=(\d+),(\d+)/);
+if(fm){document.body.classList.add("frame");$("#start").style.display="none";stage.classList.add("full");fit();show(+fm[1]);
+ slides[si].querySelectorAll("li").forEach(l=>{if(+l.dataset.p<=+fm[2])l.classList.add("show")});
+ sub.textContent=SL[si].p[+fm[2]].v;sub.classList.add("on")}
+</script>
+</body>
+</html>

@@ -444,7 +444,7 @@ preg:[
 ["Veo un cable caído en el suelo. ¿Qué hago?",["Lo agarro con guantes para correrlo","Dejo que un compañero lo toque primero","Me alejo y aviso enseguida"],2],
 ["Una persona que no trabaja acá se acerca a la zona de trabajo. ¿Qué hago?",["La dejo pasar","Le pido que se retire y señalizo la zona","Hago como que no la veo"],1],
 ["Encuentro el cerco de una instalación roto. ¿Qué hago?",["Aviso para que lo arreglen","No digo nada","Lo dejo así, seguro alguien lo ve"],0]]},
-{titulo:"Seguridad Pública: trabajos en la vía pública",links:[],desc:"Cómo trabajar con seguridad en la calle, la vereda y el camino para proteger a la gente que pasa.",aprob:70,
+{titulo:"Seguridad Pública: trabajos en la vía pública",video:"https://sgi-ipe-energia1.github.io/cursos/videos/seguridad-publica.mp4",links:[],desc:"Cómo trabajar con seguridad en la calle, la vereda y el camino para proteger a la gente que pasa.",aprob:70,
 contenido:`## ¿Para qué sirve esta capacitación?
 Para saber **cómo trabajar con seguridad en la calle**, en las veredas y en los caminos.
 Estas reglas valen cuando hacemos trabajos de **instalación, operación y mantenimiento** de instalaciones y equipos eléctricos de **alta, media y baja tensión** en la **vía pública**.
@@ -588,14 +588,14 @@ preg:[
 ["Veo un residuo en el recipiente equivocado. ¿Qué hago?",["Lo dejo, no es mío","Lo escondo","Lo paso al recipiente correcto o aviso a mi supervisor"],2]]}
 ];
 async function cargarInduccion(){
-  let n=0;
+  let n=0,act=0;
   for(const m of INDUCCION){
-    if(S.cursos.some(c=>c.titulo===m.titulo))continue;
+    const ex=S.cursos.find(c=>c.titulo===m.titulo);if(ex){if(ex.video!==(m.video||"")||ex.contenido!==m.contenido||ex.desc!==m.desc){await put("cursos",Object.assign({},ex,{desc:m.desc,contenido:m.contenido,video:m.video||"",links:m.links||[]}));act++}continue}
     const id=uid(),preg=[];
     for(let i=0;i<m.preg.length;i++)preg.push({t:m.preg[i][0],o:m.preg[i][1],h:await qh(id,i,m.preg[i][2])});
     await put("cursos",{id,titulo:m.titulo,desc:m.desc,contenido:m.contenido,video:m.video||"",links:m.links||[],aprob:m.aprob,limite:"",asignados:[],activo:true,preg});n++;
   }
-  alert(n?"Se cargaron "+n+" módulo(s) de inducción. Podés editarlos desde la lista.":"Los módulos de inducción ya estaban cargados.");render();
+  alert((n?"Se cargaron "+n+" módulo(s) nuevo(s). ":"")+(act?"Se actualizaron "+act+" módulo(s) existente(s) (video y material).":"")||"Los módulos de inducción ya estaban cargados y actualizados.");render();
 }
 
 /* ============ Acciones ============ */
